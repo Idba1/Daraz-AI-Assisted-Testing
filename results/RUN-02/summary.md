@@ -1,0 +1,9 @@
+# offline-20261130T205448Z-3075d09e
+
+Target: offline
+
+- PASSED: 15
+- FAILED: 0
+- BLOCKED: 0
+- SKIPPED: 0
+- NOT EXECUTED: 0

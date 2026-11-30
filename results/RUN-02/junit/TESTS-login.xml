@@ -1,0 +1,51 @@
+<testsuite name="login.Authentication against the offline fixture" tests="4" errors="0" failures="0" skipped="0" time="3.621044" timestamp="2026-12-01T02:54:59.047116"><testcase classname="login.Authentication against the offline fixture" name="The sign-in form exposes normal login controls" status="passed" time="0.542595"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @AUTH_002
+  Scenario: The sign-in form exposes normal login controls
+    Given the offline sign-in form is open ... passed in 0.515s
+    Then the email, masked password, and sign-in controls are visible ... passed in 0.028s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="login.Authentication against the offline fixture" name="Missing and placeholder credentials block sign-in before browser interaction" status="passed" time="0.000229"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @AUTH_004
+  Scenario: Missing and placeholder credentials block sign-in before browser interaction
+    Given offline credential inputs are missing or contain placeholders ... passed in 0.000s
+    Then configuration blocks sign-in for each input ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="login.Authentication against the offline fixture" name="A normal fixture login exposes a signed-in state" status="passed" time="1.508927"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @AUTH_005
+  Scenario: A normal fixture login exposes a signed-in state
+    Given the offline sign-in form is open ... passed in 0.519s
+    When I submit the standard fixture login ... passed in 0.988s
+    Then the fixture displays the signed-in state ... passed in 0.002s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="login.Authentication against the offline fixture" name="The login flow stops at a verification challenge" status="passed" time="1.569293"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @FW_AUTH_CHALLENGE
+  Scenario: The login flow stops at a verification challenge
+    Given the offline sign-in form is open ... passed in 0.502s
+    When I submit the fixture login that requires verification ... passed in 1.063s
+    Then sign-in stops at the visible verification challenge ... passed in 0.005s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

@@ -1,0 +1,56 @@
+<testsuite name="product_discovery.Product Discovery against the offline fixture" tests="4" errors="0" failures="0" skipped="0" time="6.444178" timestamp="2026-12-01T02:55:07.947642"><testcase classname="product_discovery.Product Discovery against the offline fixture" name="Search returns relevant products for a valid keyword" status="passed" time="1.517838"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC_001 @AC_01
+  Scenario: Search returns relevant products for a valid keyword
+    Given the offline catalog is open ... passed in 0.509s
+    When I search the catalog for "headphones" ... passed in 0.990s
+    Then the displayed titles are a nonempty sample relevant to "headphones" ... passed in 0.019s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="product_discovery.Product Discovery against the offline fixture" name="Open the second results page" status="passed" time="1.711837"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC_002 @AC_02
+  Scenario: Open the second results page
+    Given the offline catalog is open ... passed in 0.512s
+    When I search the catalog for "headphones" ... passed in 1.005s
+    When I open results page 2 ... passed in 0.189s
+    Then results page 2 is active and displays a different set of products ... passed in 0.005s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="product_discovery.Product Discovery against the offline fixture" name="Filter results by an available brand" status="passed" time="1.697806"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC_005 @AC_05
+  Scenario: Filter results by an available brand
+    Given the offline catalog is open ... passed in 0.512s
+    When I search the catalog for "headphones" ... passed in 0.996s
+    When I select the catalog brand "Hoco" ... passed in 0.186s
+    Then the brand "Hoco" is active and all displayed products match it ... passed in 0.004s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="product_discovery.Product Discovery against the offline fixture" name="Sort results by increasing price" status="passed" time="1.516697"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC_008 @AC_08
+  Scenario: Sort results by increasing price
+    Given the offline catalog is open ... passed in 0.518s
+    When I search the catalog for "headphones" ... passed in 0.972s
+    When I sort the catalog by price low to high ... passed in 0.009s
+    Then the first page shows the three lowest fixture prices in order ... passed in 0.018s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
