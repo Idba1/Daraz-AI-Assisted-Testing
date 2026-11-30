@@ -1,4 +1,5 @@
 import re
+from decimal import Decimal
 from pathlib import Path
 
 from behave import given, then, when
@@ -62,16 +63,11 @@ def check_brand(context, brand):
 
 @when("I sort the catalog by price low to high")
 def sort_prices(context):
-    context.previous_titles = set(context.catalog.titles())
     context.catalog.sort_price_ascending()
 
 
-@then("displayed prices are non-decreasing and the results include a different page sample")
+@then("the first page shows the three lowest fixture prices in order")
 def check_prices(context):
     prices = context.catalog.prices()
-    assert len(prices) >= 2 and prices == sorted(prices), (
-        f"Expected at least two prices in ascending order, got {prices!r}."
-    )
-    assert set(context.catalog.titles()) != context.previous_titles, (
-        "The sorted first page did not change to include lower-priced fixture products."
-    )
+    expected = [Decimal("744.25"), Decimal("744.50"), Decimal("960.00")]
+    assert prices == expected, f"Expected {expected!r} on the first page, got {prices!r}."

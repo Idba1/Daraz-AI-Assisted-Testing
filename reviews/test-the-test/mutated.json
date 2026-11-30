@@ -1,0 +1,31 @@
+{
+  "run_id": "offline-20261130T205221Z-1219bce3",
+  "started_at": "2026-11-30T20:52:21.881719+00:00",
+  "finished_at": "2026-11-30T20:52:23.552538+00:00",
+  "counts": {
+    "PASSED": 0,
+    "FAILED": 1,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT EXECUTED": 0
+  },
+  "scenarios": [
+    {
+      "run_id": "offline-20261130T205221Z-1219bce3",
+      "identifiers": [
+        "AC_08",
+        "F_01",
+        "TC_008"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:52:21.893925+00:00",
+      "finished_at": "2026-11-30T20:52:23.422768+00:00",
+      "duration_seconds": 1.529,
+      "native_status": "failed",
+      "academic_status": "FAILED",
+      "failure_category": "assertion",
+      "reason": "See the offline Behave output.",
+      "evidence_ids": []
+    }
+  ]
+}

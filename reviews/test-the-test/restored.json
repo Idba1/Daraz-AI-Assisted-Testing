@@ -1,0 +1,31 @@
+{
+  "run_id": "offline-20261130T205223Z-05531589",
+  "started_at": "2026-11-30T20:52:23.927524+00:00",
+  "finished_at": "2026-11-30T20:52:25.626897+00:00",
+  "counts": {
+    "PASSED": 1,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT EXECUTED": 0
+  },
+  "scenarios": [
+    {
+      "run_id": "offline-20261130T205223Z-05531589",
+      "identifiers": [
+        "AC_08",
+        "F_01",
+        "TC_008"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:52:23.934847+00:00",
+      "finished_at": "2026-11-30T20:52:25.489209+00:00",
+      "duration_seconds": 1.554,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    }
+  ]
+}

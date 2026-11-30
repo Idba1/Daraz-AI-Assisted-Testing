@@ -29,8 +29,11 @@ class RunRecorder:
             "skipped": "SKIPPED",
             "untested": "NOT EXECUTED",
         }.get(native_status, "FAILED")
-        failure_category = "execution" if academic_status == "FAILED" else None
-        reason = "See the offline Behave output." if failure_category else None
+        failure_category = None
+        reason = None
+        if academic_status == "FAILED":
+            failure_category = "assertion" if native_status == "failed" else "execution"
+            reason = "See the offline Behave output."
         if blocked_reason:
             academic_status = "BLOCKED"
             failure_category = "configuration"

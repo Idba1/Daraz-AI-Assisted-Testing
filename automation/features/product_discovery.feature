@@ -22,4 +22,4 @@ Feature: Product Discovery against the offline fixture
   @TC_008 @AC_08
   Scenario: Sort results by increasing price
     When I sort the catalog by price low to high
-    Then displayed prices are non-decreasing and the results include a different page sample
+    Then the first page shows the three lowest fixture prices in order

@@ -52,8 +52,7 @@ class CartPage:
         line = self._created_line()
         expect(line.get_by_role("spinbutton", name="Quantity")).to_have_value(str(quantity))
         expect(line.get_by_role("checkbox", name="Include in subtotal")).to_be_checked()
-        subtotal = parse_price(self.cart.get_by_test_id("subtotal").inner_text())
-        assert subtotal == self._price(line) * quantity, "Incorrect selected subtotal."
+        assert self._subtotal() == self._price(line) * quantity, "Incorrect selected subtotal."
 
     def restore(self, baseline):
         line = self._created_line()
@@ -61,6 +60,10 @@ class CartPage:
         expect(line).to_have_count(0)
         self.created_item = None
         assert self.snapshot() == baseline, "Cart contents differ from the scenario baseline."
+        expected_subtotal = sum(
+            int(quantity) * price for quantity, selected, price in baseline.values() if selected
+        )
+        assert self._subtotal() == expected_subtotal, "Cart subtotal differs from the baseline."
         if not baseline:
             expect(self.cart.get_by_text("Your cart is empty", exact=True)).to_be_visible()
 
@@ -71,6 +74,9 @@ class CartPage:
         if self.created_item is None:
             raise ValueError("No scenario-created item is available for this operation.")
         return self._line(self.created_item)
+
+    def _subtotal(self):
+        return parse_price(self.cart.get_by_test_id("subtotal").inner_text())
 
     @staticmethod
     def _price(container):

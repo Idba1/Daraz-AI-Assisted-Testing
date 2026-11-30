@@ -12,7 +12,7 @@
 | 5D Shopping Cart | Complete offline | Passed [TC-012, TC-017, and TC-019](cart.md) against the isolated cart fixture. Live cart mutation requires separate approval. |
 | 5E Local API | Blocked | The [API prerequisite record](local_api.md) lists the missing endpoint, response contract, authorization, and course acceptance. |
 | 6 Baseline run | Complete offline | [RUN-01](../results/RUN-01/README.md) passed 15 scenarios. Daraz execution and the local API remain pending their respective gates. |
-| 7 Review and correction | Pending | Preserve findings, verified changes, student verdicts, and controlled Test-the-Test evidence. |
+| 7 Review and correction | Complete offline | [Three corrections and Test-the-Test](../reviews/phase7.md) were verified. Student verdicts remain pending. |
 | 8 Final validation | Pending | Capture a comparable corrected run and assemble the report inputs. |
 
 Tests executed in Phase 2: 0. No execution outcome is claimed. No scenario was implemented, and no live endpoint was accessed.
