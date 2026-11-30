@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Offline login fixture</title>
+</head>
+<body>
+  <main>
+    <form aria-label="Sign in" hidden>
+      <label for="email">Email</label>
+      <input id="email" type="email" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <h1 id="account" hidden>Your account</h1>
+    <h1 id="challenge" hidden>Verification required</h1>
+    <p id="rejected" hidden>Sign-in unsuccessful</p>
+  </main>
+  <script>
+    const form = document.querySelector('form');
+    form.hidden = false;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const email = document.querySelector('#email');
+      const password = document.querySelector('#password');
+      let target = '#rejected';
+      if (password.value === 'offline-fixture-value') {
+        if (email.value === 'fixture@example.invalid') target = '#account';
+        if (email.value === 'challenge@example.invalid') target = '#challenge';
+      }
+      form.reset();
+      form.hidden = true;
+      document.querySelector(target).hidden = false;
+    });
+  </script>
+</body>
+</html>
