@@ -1,0 +1,14 @@
+# ST421 Project Progress
+
+| Phase | Status | Verified outcome |
+| --- | --- | --- |
+| 1 Audit | Complete | Inspected tracked files, prompt history, configuration metadata, and evidence directories. Framework and run evidence were absent. |
+| 2 Plan | Complete | Documented the proposed file layout, initial scenario inventory, execution gates, and evidence model in [the implementation plan](implementation_plan.md). |
+| 3 Environment | Pending | Await the next phase. Verify available tools offline and request explicit approval for environment creation or installation if needed. |
+| 4 Foundation | Pending | Framework structure approval required. |
+| 5A–5E Feature implementation | Pending | Implement discovery, details, authentication, cart, and the approved local API case in order. |
+| 6 Baseline run | Pending | Live groups and local API execution depend on their documented gates. |
+| 7 Review and correction | Pending | Preserve findings, verified changes, student verdicts, and controlled Test-the-Test evidence. |
+| 8 Final validation | Pending | Capture a comparable corrected run and assemble the report inputs. |
+
+Tests executed in Phase 2: 0. No execution outcome is claimed. No scenario was implemented, and no live endpoint was accessed.
