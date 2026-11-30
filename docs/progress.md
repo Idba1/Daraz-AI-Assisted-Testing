@@ -10,7 +10,7 @@
 | 5B Product Details | Complete offline | Passed [TC-010](product_details.md) against the shared catalog fixture. Live Daraz locators remain unverified. |
 | 5C Login | Complete offline | Verified [login controls, credential validation, sign-in state, and challenge handling](login.md). Live authentication requires separate approval. |
 | 5D Shopping Cart | Complete offline | Passed [TC-012, TC-017, and TC-019](cart.md) against the isolated cart fixture. Live cart mutation requires separate approval. |
-| 5E Local API | Pending | Verify the documented read-only local endpoint and course acceptance before implementation. |
+| 5E Local API | Blocked | The [API prerequisite record](local_api.md) lists the missing endpoint, response contract, authorization, and course acceptance. |
 | 6 Baseline run | Pending | Live groups and local API execution depend on their documented gates. |
 | 7 Review and correction | Pending | Preserve findings, verified changes, student verdicts, and controlled Test-the-Test evidence. |
 | 8 Final validation | Pending | Capture a comparable corrected run and assemble the report inputs. |
