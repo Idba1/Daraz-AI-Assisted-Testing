@@ -31,6 +31,17 @@ Use [RUN-01](../results/RUN-01/README.md), [RUN-02](../results/RUN-02/README.md)
 - **B:** Link the [repository run guide](../README.md), the baseline and corrected revisions in the run archives, and the Phase 7 fix log.
 - **C:** Include the sanitized evidence the student can substantiate. The automation archives include JSON and JUnit evidence. Historical Daraz screenshots require the original files and a sanitization check before inclusion.
 
+## Sections 6 through 11
+
+| Section | Draft or worksheet | Evidence still required |
+| --- | --- | --- |
+| 6 Threat Modeling | [DFD and STRIDE draft](../security/threat_model.md) | Student-authored threat list, manual verdicts, and final ratings |
+| 7 Security Report Analysis | [Report evidence worksheet](../security/report_analysis.md) | Actual sanitized local report and verification of three observed findings |
+| 8 Load Test Profiling | [Proposed workload model](../performance/workload_model.md) | Confirmed local target, workload limits, and scenario feasibility |
+| 9 Load Test Script and Results | [Results worksheet](../performance/results_worksheet.md) | Approved local script, run results, and reviewed interpretation |
+| 10 Manual Review Report | [Review worksheet](../reviews/manual_review_worksheet.md) | Student verdicts, calculated counts, time entries, and reflection |
+| 11 AI Usage Policy | [Five rules](ai_usage_policy.md) | Student review for final submission |
+
 ## Remaining submission work
 
-Daraz live execution, the authorized local API check, and student review are still open. Threat modeling, security report analysis, workload profiling, performance results, and personal reflection are separate course deliverables. This handoff contains the technical inputs for the automation sections. The final submission PDF remains pending.
+Daraz live execution, the authorized local API check, and student review are still open. The final submission PDF remains pending.

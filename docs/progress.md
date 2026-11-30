@@ -16,3 +16,16 @@
 | 8 Final validation | Complete offline | [RUN-02](../results/RUN-02/README.md) matched all 15 RUN-01 outcomes. Published the [run comparison](../results/comparison.md), [run guide](../README.md), and [report inputs](../report/automation_handoff.md). Live results, the local API, and student verification remain open. |
 
 Tests executed in Phase 2: 0. No execution outcome is claimed. No scenario was implemented, and no live endpoint was accessed.
+
+## Additional course report preparation
+
+| Task or section | Status |
+| --- | --- |
+| Task 5 Threat Modeling | AI draft available. Student-authored list, manual verdicts, and final ratings pending. |
+| Task 6 Security Report Analysis | Worksheet ready. Genuine local security report and three reviewed findings pending. |
+| Task 7 Load Test Profiling | Hypothetical local workload drafted. Scope and workload limits pending. |
+| Task 8 Load Test Script and Results | Evidence worksheet ready. Approved script and actual measurements pending. |
+| Task 9 Manual Review Report | Worksheet ready. Student decisions, time log, and reflection pending. |
+| Section 11 AI Usage Policy | Five-rule draft ready. |
+
+See the [report handoff](../report/automation_handoff.md) for source links. This documentation batch generated no new execution evidence.
