@@ -35,3 +35,5 @@ The [integrated report draft](../report/report_draft.md), [case traceability](tr
 A [15-page review PDF](../output/pdf/ST421_Report_Review_Draft.pdf) packages the available sections and supporting evidence. All pages were rendered and checked. The submission PDF remains pending the required evidence, student review, and final formatting.
 
 The [completion batch](completion_batch.md) adds a guarded local API checker, a candidate local workload script, and six recommended review decisions. Updated editable DOCX and PDF review drafts are stored in ignored `output/private/` because they include student submission information. The drafts follow the teacher's 54-heading inventory. Live and lab results remain open.
+
+The [Daraz public live summary](../results/DARAZ-PUBLIC/README.md) records 14 executions across four serial batches. Eight functional cases and two guest login IDs passed by latest disposition. Two filter cases failed. Authenticated execution and cart cases remain pending credentials and verified live controls. The offline archives remain separate.

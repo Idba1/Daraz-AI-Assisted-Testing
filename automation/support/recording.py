@@ -16,12 +16,14 @@ def utc_now():
 
 
 class RunRecorder:
-    def __init__(self):
+    def __init__(self, target="offline"):
+        self.target = target
         self.started = utc_now()
-        self.run_id = f"offline-{self.started:%Y%m%dT%H%M%SZ}-{uuid4().hex[:8]}"
+        self.run_id = f"{target}-{self.started:%Y%m%dT%H%M%SZ}-{uuid4().hex[:8]}"
+        self.directory = RESULTS_DIR / self.run_id
         self.scenarios = []
 
-    def record(self, tags, started, status, blocked_reason=None):
+    def record(self, tags, started, status, blocked_reason=None, evidence=(), observation=None):
         finished = utc_now()
         native_status = status.name
         academic_status = {
@@ -42,7 +44,7 @@ class RunRecorder:
             {
                 "run_id": self.run_id,
                 "identifiers": sorted(tag for tag in set(tags) if IDENTIFIER.fullmatch(tag)),
-                "target": "offline",
+                "target": self.target,
                 "started_at": started.isoformat(),
                 "finished_at": finished.isoformat(),
                 "duration_seconds": round((finished - started).total_seconds(), 3),
@@ -50,13 +52,14 @@ class RunRecorder:
                 "academic_status": academic_status,
                 "failure_category": failure_category,
                 "reason": reason,
-                "evidence_ids": [],
+                "evidence_ids": list(evidence),
+                "observation": observation,
             }
         )
 
     def write(self):
-        directory = RESULTS_DIR / self.run_id
-        directory.mkdir(parents=True)
+        directory = self.directory
+        directory.mkdir(parents=True, exist_ok=True)
         counts = dict.fromkeys(
             ("PASSED", "FAILED", "BLOCKED", "SKIPPED", "NOT EXECUTED"), 0
         )
@@ -72,7 +75,7 @@ class RunRecorder:
         (directory / "run.json").write_text(
             json.dumps(payload, indent=2) + "\n", encoding="utf-8"
         )
-        lines = [f"# {self.run_id}", "", "Target: offline", ""]
+        lines = [f"# {self.run_id}", "", f"Target: {self.target}", ""]
         lines.extend(f"- {status}: {count}" for status, count in counts.items())
         (directory / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-        print(f"Offline results: results/runs/{self.run_id}")
+        print(f"Results: results/runs/{self.run_id}")

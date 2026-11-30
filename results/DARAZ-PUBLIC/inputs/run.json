@@ -1,0 +1,82 @@
+{
+  "run_id": "daraz-public-20261130T212740Z-18823f87",
+  "started_at": "2026-11-30T21:27:40.503661+00:00",
+  "finished_at": "2026-11-30T21:28:38.486626+00:00",
+  "counts": {
+    "PASSED": 2,
+    "FAILED": 2,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT EXECUTED": 0
+  },
+  "scenarios": [
+    {
+      "run_id": "daraz-public-20261130T212740Z-18823f87",
+      "identifiers": [
+        "AC_03",
+        "TC_003"
+      ],
+      "target": "daraz-public",
+      "started_at": "2026-11-30T21:27:40.506531+00:00",
+      "finished_at": "2026-11-30T21:27:53.771640+00:00",
+      "duration_seconds": 13.265,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": "The site displayed product listings."
+    },
+    {
+      "run_id": "daraz-public-20261130T212740Z-18823f87",
+      "identifiers": [
+        "AC_04",
+        "TC_004"
+      ],
+      "target": "daraz-public",
+      "started_at": "2026-11-30T21:27:53.964392+00:00",
+      "finished_at": "2026-11-30T21:28:03.027765+00:00",
+      "duration_seconds": 9.063,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": "The storefront still exposed the visible search control after empty submission."
+    },
+    {
+      "run_id": "daraz-public-20261130T212740Z-18823f87",
+      "identifiers": [
+        "AC_05",
+        "TC_005"
+      ],
+      "target": "daraz-public",
+      "started_at": "2026-11-30T21:28:03.210017+00:00",
+      "finished_at": "2026-11-30T21:28:22.245371+00:00",
+      "duration_seconds": 19.035,
+      "native_status": "failed",
+      "academic_status": "FAILED",
+      "failure_category": "assertion",
+      "reason": "See the offline Behave output.",
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "daraz-public-20261130T212740Z-18823f87",
+      "identifiers": [
+        "AC_06",
+        "TC_006"
+      ],
+      "target": "daraz-public",
+      "started_at": "2026-11-30T21:28:22.409566+00:00",
+      "finished_at": "2026-11-30T21:28:38.325859+00:00",
+      "duration_seconds": 15.916,
+      "native_status": "failed",
+      "academic_status": "FAILED",
+      "failure_category": "assertion",
+      "reason": "See the offline Behave output.",
+      "evidence_ids": [],
+      "observation": null
+    }
+  ]
+}

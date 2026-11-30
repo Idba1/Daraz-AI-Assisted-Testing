@@ -6,7 +6,7 @@ ST421 Testing with Generative AI
 
 This project examines three customer journeys in Daraz Bangladesh, an online marketplace. Product Discovery covers finding and narrowing results. Product Details covers checking that a selected listing opens the associated product and provides enough information to evaluate it. Shopping Cart covers the accuracy of item configuration, quantities, selected subtotal, and removal. Authentication supports the cart journey.
 
-The automation uses Python 3.13.2, Behave 1.3.3, Playwright 1.65.2, and installed Chrome on Windows. The [environment record](../docs/environment.md) describes the checks and the pending project-local environment. The executable suite uses synthetic local fixtures. Live Daraz behavior remains unverified.
+The automation uses Python 3.13.2, Behave 1.3.3, Playwright 1.65.2, and installed Chrome on Windows. The [environment record](../docs/environment.md) describes the checks and the pending project-local environment. The default fixture suite and the explicitly enabled guest Daraz runs have separate evidence.
 
 ## 2 Task 1 Requirement Analysis
 
@@ -33,6 +33,8 @@ The [Phase 7 review](../reviews/phase7.md) records three concrete changes to the
 ## 5 Task 4 Test Result Analysis
 
 The [run comparison](../results/comparison.md) shows that RUN-01 and RUN-02 each passed 15 offline scenarios and 48 steps. The selected scenario IDs, fixture data, dependency versions, and execution command matched. The 0.097-second difference in Behave step time is insufficient to infer a performance change. Student verification of the analysis remains pending.
+
+Four [Daraz public batches](../results/DARAZ-PUBLIC/README.md) recorded 14 guest scenario executions, with nine passed and five failed including repeated cases. By latest disposition, eight functional cases and two guest login identifiers passed, while two filter checks failed. The [potential issue register](../docs/daraz_issue_register.md) records the failed checks and unresolved application expectations. Account sign-in and cart mutation evidence remains pending.
 
 ## 6 Task 5 Threat Modeling
 

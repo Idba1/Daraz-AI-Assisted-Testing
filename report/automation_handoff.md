@@ -1,6 +1,6 @@
 # ST421 Automation Report Handoff
 
-These inputs support report Sections 3–5 and Appendices A–C. The executed scope is the offline fixture suite. Use the run archives for execution claims and the historical evidence IDs for context about the original Daraz observations.
+These inputs support report Sections 3–5 and Appendices A–C. Use the offline archives for fixture evidence and the [public Daraz archive](../results/DARAZ-PUBLIC/README.md) for guest application evidence. Historical evidence IDs provide context about the original Daraz observations.
 
 ## Section 3 Task 2 Automation Code
 
@@ -15,7 +15,7 @@ Use the [implementation plan](../docs/implementation_plan.md), [framework explan
 | Framework verification | FW-001, FW-002, FW-003 | [Foundation phase record](../docs/foundation.md) |
 | Local API | Pending documented contract, approval, and course confirmation | [API prerequisite record](../docs/local_api.md) |
 
-The scenarios exercise search, pagination, filtering, sorting, details, cart, and login behaviors in the fixture. The section should state that Daraz locator verification and application testing remain pending and the API requirement remains open.
+The fixture scenarios exercise search, pagination, filtering, sorting, details, cart, and login. Separate guest runs verified Daraz public locators and recorded two unresolved filter checks. Authenticated Daraz testing and the API requirement remain open.
 
 ## Section 4 Task 3 AI Code Review
 
@@ -44,4 +44,4 @@ Use [RUN-01](../results/RUN-01/README.md), [RUN-02](../results/RUN-02/README.md)
 
 ## Remaining submission work
 
-Daraz live execution, the authorized local API check, and student review are still open. The final submission PDF remains pending.
+Authenticated Daraz execution, live filter follow-up, the authorized local API check, and student review are still open. The private Word and PDF review drafts include the guest run evidence. The final submission PDF remains pending.
