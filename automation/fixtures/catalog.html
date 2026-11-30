@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Offline catalog fixture</title>
+</head>
+<body>
+  <main>
+    <form>
+      <label for="keyword">Product keyword</label>
+      <input id="keyword" type="search">
+      <button type="submit">Search</button>
+    </form>
+    <fieldset>
+      <legend>Brand filters</legend>
+      <label><input id="hoco" type="checkbox"> Hoco</label>
+    </fieldset>
+    <label for="sort">Sort by</label>
+    <select id="sort">
+      <option value="default">Best match</option>
+      <option value="price-asc">Price low to high</option>
+    </select>
+    <section aria-label="Search results">
+      <h2>Catalog</h2>
+      <div id="products"></div>
+    </section>
+    <nav aria-label="Results pages">
+      <button type="button" data-page="1" aria-current="page">Page 1</button>
+      <button type="button" data-page="2" hidden>Page 2</button>
+    </nav>
+  </main>
+  <script>
+    const catalog = [
+      { title: 'Studio headphones', brand: 'Hoco', price: 1140 },
+      { title: 'Wireless headphones', brand: 'Oraimo', price: 960 },
+      { title: 'Travel headphones', brand: 'Hoco', price: 1250 },
+      { title: 'Compact headphones', brand: 'Hoco', price: 744.50 },
+      { title: 'Gaming headphones', brand: 'Oraimo', price: 1490 },
+      { title: 'Kids headphones', brand: 'Oraimo', price: 744.25 },
+      { title: 'USB keyboard', brand: 'Fixture', price: 320 },
+    ];
+    const pageSize = 3;
+    const currency = new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    const keyword = document.querySelector('#keyword');
+    const hoco = document.querySelector('#hoco');
+    const sort = document.querySelector('#sort');
+    const results = document.querySelector('#products');
+    const heading = document.querySelector('h2');
+    const pages = document.querySelectorAll('[data-page]');
+    let query = '';
+    let page = 1;
+
+    function productCard(product) {
+      const card = document.createElement('article');
+      const title = document.createElement('h3');
+      const brand = document.createElement('p');
+      const price = document.createElement('p');
+      title.textContent = product.title;
+      brand.dataset.testid = 'brand';
+      brand.textContent = product.brand;
+      price.dataset.testid = 'price';
+      price.textContent = 'BDT ' + currency.format(product.price);
+      card.append(title, brand, price);
+      return card;
+    }
+
+    function showResults() {
+      const matches = catalog.filter(product =>
+        product.title.toLowerCase().includes(query.toLowerCase()) &&
+        (!hoco.checked || product.brand === 'Hoco')
+      );
+      if (sort.value === 'price-asc') {
+        matches.sort((left, right) => left.price - right.price);
+      }
+      const start = (page - 1) * pageSize;
+      heading.textContent = query ? 'Results for ' + query : 'Catalog';
+      results.replaceChildren(...matches.slice(start, start + pageSize).map(productCard));
+      for (const button of pages) {
+        const number = Number(button.dataset.page);
+        button.hidden = number > Math.ceil(matches.length / pageSize);
+        if (page === number) {
+          button.setAttribute('aria-current', 'page');
+        } else {
+          button.removeAttribute('aria-current');
+        }
+      }
+    }
+
+    document.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      query = keyword.value.trim();
+      page = 1;
+      showResults();
+    });
+    for (const input of [hoco, sort]) {
+      input.addEventListener('change', () => {
+        page = 1;
+        showResults();
+      });
+    }
+    for (const button of pages) {
+      button.addEventListener('click', () => {
+        page = Number(button.dataset.page);
+        showResults();
+      });
+    }
+    showResults();
+  </script>
+</body>
+</html>

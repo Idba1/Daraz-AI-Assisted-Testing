@@ -6,7 +6,8 @@
 | 2 Plan | Complete | Documented the proposed file layout, initial scenario inventory, execution gates, and evidence model in [the implementation plan](implementation_plan.md). |
 | 3 Environment | Verification complete | [Offline checks](environment.md) verified Python, Playwright, Behave, and the installed Chrome channel. Creating and provisioning a project-local virtual environment requires explicit approval. |
 | 4 Foundation | Complete | Implemented the approved offline foundation, verified three passing checks and the configuration-block path, and documented the [run results](foundation.md). |
-| 5A–5E Feature implementation | Pending | Implement discovery, details, authentication, cart, and the approved local API case in order. |
+| 5A Product Discovery | Complete offline | Implemented and passed TC-001, TC-002, TC-005, and TC-008 against the [catalog fixture](product_discovery.md). Daraz locator verification requires separate approval. |
+| 5B–5E Feature implementation | Pending | Implement details, authentication, cart, and the approved local API case in order. |
 | 6 Baseline run | Pending | Live groups and local API execution depend on their documented gates. |
 | 7 Review and correction | Pending | Preserve findings, verified changes, student verdicts, and controlled Test-the-Test evidence. |
 | 8 Final validation | Pending | Capture a comparable corrected run and assemble the report inputs. |
