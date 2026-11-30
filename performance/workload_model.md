@@ -12,3 +12,7 @@ This draft defines a **hypothetical** workload for an approved local lab. No Dar
 | Observation window | 2 minutes after a 30-second ramp | Allow startup effects to settle before collecting a small classroom sample. |
 
 The mix is by completed journey type. Multi-action journeys contribute multiple requests. Report the realized mix, sample counts, runtime, and local machine and service configuration alongside results. Inspect tail percentiles alongside sample size. Stop and revisit the profile if the lab owner specifies a lower limit or synthetic data is unavailable.
+
+## Implemented candidate workload
+
+The [Locust draft](locustfile.py) uses three read-only operations on the candidate Juice Shop lab. Product search, catalog data, and storefront document carry weights 6, 3, and 1. These are request selection weights for the implemented script. The earlier journey table remains the conceptual Daraz-oriented profile. Local product details and cart journeys require additional confirmed contracts. The script uses the proposed 2–4 second pause and rejects destinations other than the configured literal loopback origin. Run duration and concurrency need approval before execution.

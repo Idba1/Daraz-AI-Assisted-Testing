@@ -36,3 +36,14 @@ Likelihood and impact each range from 1 to 3. Likelihood represents plausible ex
 | 1 | DFD boundaries and inferred data stores | Pending student check | Pending | DFD above | Drafted for review |
 | 2 | STRIDE classifications and provisional ratings | Pending student check | Pending | TM-01 through TM-06 | Drafted for review |
 | 3 | Defensive verification ideas | Pending student check | Pending | TM-01 through TM-06 | Drafted for review |
+
+## Defensive security case register
+
+| Case | Threat | Setup and check | Expected evidence |
+| --- | --- | --- | --- |
+| SEC-01 | TM-01 | Use the synthetic sign-in fixture and observe the visible account state after normal sign-in. | AUTH-005 evidence. Application session controls still require review. |
+| SEC-02 | TM-02 | Change the quantity of the scenario-created line, compare the displayed subtotal, and restore the starting cart. | TC-017 evidence for arithmetic and restoration on the fixture. |
+| SEC-03 | TM-03 | Review a sanitized audit event supplied by the local service owner. | Event includes action, time, outcome, and correlation identifier. Pending sample. |
+| SEC-04 | TM-04 | Inspect a sanitized run archive and compare it to the intended export fields. | No account identifier, session data, or host metadata. The fixture archives omit hostnames. |
+| SEC-05 | TM-05 | Review an approved local run summary against the stated workload and availability requirements. | Observed error rate and response times with adequate sample context. Pending measurements. |
+| SEC-06 | TM-06 | Review the account ownership rule and existing owner and non-owner unit test evidence supplied by the service owner. | Access decisions match the defined rule. Pending design and test evidence. |
