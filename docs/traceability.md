@@ -8,8 +8,8 @@ The IDs below follow the master brief's refined inventory. P1 used feature-speci
 | F01 | TC-002 / AC-02 | Requested page is active and displays results. | EV-D-008. Offline pass. |
 | F01 | TC-003 / AC-03 | Record the response to a meaningless query. | EV-D-010. Design only. |
 | F01 | TC-004 / AC-04 | Check UI stability and record feedback after an empty search. | EV-D-016. Design only. |
-| F01 | TC-005 / AC-05 | Verify the active filter and sampled matching results. | EV-D-003. Offline pass. |
-| F01 | TC-006 / AC-06 | Observe supported multiple-brand selection. | EV-D-017. Design only. |
+| F01 | TC-005 / AC-05 | Verify the active filter and sampled matching results. | EV-D-003. Offline pass. Live retest passed with eight in-range prices. |
+| F01 | TC-006 / AC-06 | Observe supported multiple-brand selection. | EV-D-017. Live retest failed. hoco checked, KZ unchecked. |
 | F01 | TC-007 / AC-07 | Record UI response to a reversed price range. | EV-D-018. Design only. |
 | F01 | TC-008 / AC-08 | Verify sampled comparable prices in ascending order. | EV-D-011, EV-D-023. Offline pass. |
 | F01 | TC-009 / AC-09 | Compare displayed counts before and after sorting. | EV-D-022, EV-D-023. Design only. |
@@ -27,3 +27,14 @@ The IDs below follow the master brief's refined inventory. P1 used feature-speci
 | F03 | TC-021 / AC-22 | Verify a visible dismissal control for add feedback. | EV-D-020 and student report. Design only. |
 
 The [run comparison](../results/comparison.md) links the passing fixture cases to JSON identifiers. [Discovery](product_discovery.md), [details](product_details.md), [login](login.md), and [cart](cart.md) link the Gherkin and implementation. Historical evidence IDs refer to the brief. See the [evidence index](../report/evidence_index.md) for file availability.
+
+## Live account traceability
+
+| ID | Intended evidence | Live outcome |
+| --- | --- | --- |
+| AUTH-005 | Normal sign-in using the approved test account | Blocked after one form submission. |
+| AUTH-007 | Visible signed-in account state | Blocked. The expected signed-in state could not be verified. |
+| AUTH-008 | Continued use of the verified account session | Blocked by AUTH-007. |
+| TC-012–TC-015, TC-017–TC-021 | Test-item addition and repeated addition, quantity validation, subtotal, selection, removal, empty state, and Continue Shopping | Blocked by AUTH-007. Zero cart mutations. |
+
+The [account record](../results/DARAZ-ACCOUNT/account.json) and [public issue register](daraz_issue_register.md) provide the affected live evidence. Offline passes remain valid for their fixture scope.

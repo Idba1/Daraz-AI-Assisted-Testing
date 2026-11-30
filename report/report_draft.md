@@ -34,7 +34,7 @@ The [Phase 7 review](../reviews/phase7.md) records three concrete changes to the
 
 The [run comparison](../results/comparison.md) shows that RUN-01 and RUN-02 each passed 15 offline scenarios and 48 steps. The selected scenario IDs, fixture data, dependency versions, and execution command matched. The 0.097-second difference in Behave step time is insufficient to infer a performance change. Student verification of the analysis remains pending.
 
-Four [Daraz public batches](../results/DARAZ-PUBLIC/README.md) recorded 14 guest scenario executions, with nine passed and five failed including repeated cases. By latest disposition, eight functional cases and two guest login identifiers passed, while two filter checks failed. The [potential issue register](../docs/daraz_issue_register.md) records the failed checks and unresolved application expectations. Account sign-in and cart mutation evidence remains pending.
+Five [Daraz public batches](../results/DARAZ-PUBLIC/README.md) recorded 16 guest scenario executions, with ten passed and six failed including repeated cases. By latest disposition, nine functional cases and two guest login identifiers passed. TC-006 remained failed when the second brand checkbox stayed unchecked. A separate [account run](../results/DARAZ-ACCOUNT/README.md) submitted the normal form once without verifying a signed-in state. No cart action ran. The [potential issue register](../docs/daraz_issue_register.md) records the remaining uncertainties.
 
 ## 6 Task 5 Threat Modeling
 

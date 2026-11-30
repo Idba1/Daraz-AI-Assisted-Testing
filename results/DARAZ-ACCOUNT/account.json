@@ -1,0 +1,16 @@
+{
+  "run_id": "daraz-account-20261130T214839Z-d7cab0b2",
+  "started_at": "2026-11-30T21:48:39.463346+00:00",
+  "requested_case_ids": [
+    "AUTH-005",
+    "AUTH-007"
+  ],
+  "status": "BLOCKED",
+  "submitted": true,
+  "challenge_observed": false,
+  "authenticated": false,
+  "cart_mutations": 0,
+  "reason": "The normal form did not expose a verified signed-in state.",
+  "stage": "signed-in-state",
+  "finished_at": "2026-11-30T21:48:58.466217+00:00"
+}

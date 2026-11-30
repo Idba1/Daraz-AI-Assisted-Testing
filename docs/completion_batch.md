@@ -25,3 +25,7 @@ The batch began with eight open workstreams. Repository and environment checks o
 2. Identify the existing Juice Shop location or approve necessary lab provisioning. Confirm the loopback origin, the read-only API check, and instructor acceptance. Confirm the performance target, data, and allowed workload.
 3. Provide a genuine sanitized local security report and any authorized performance run results. Include the scope, tool versions, and timestamps.
 4. Provide the original shareable UI evidence and any authorized links for the exact prompts and responses. Supply the student-authored scenarios and threat list, agree/disagree decisions, final verdicts, actual time log, and reflection notes.
+
+## Subsequent local lab check
+
+The account follow-up again found no listener on the checked ports 3000, 8080, and 8089. Docker, Podman, ZAP, and Locust did not resolve on PATH. The project Python interpreter did not report Locust metadata, and WSL reported that it was unavailable. The API and performance scripts compiled. Actual API, security report, and performance evidence still require a confirmed running lab. No installations, scans, or load runs were performed.

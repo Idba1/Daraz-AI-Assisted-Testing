@@ -14,17 +14,24 @@ After the live changes, compilation and the offline dry run succeeded. The offli
 
 ## Authentication and cart disposition
 
-Git confirmed `.env` is ignored and untracked before the template was copied to the workspace root. It contains placeholders. No live credentials were supplied through the process environment. The offline authentication results remain in RUN-01 and RUN-02. Access the account only after privately configuring usable credentials. A visible verification challenge requires manual interaction.
+Git confirmed `.env` is ignored and untracked. Both credentials were verified as configured without printing any values. The [account run](../results/DARAZ-ACCOUNT/README.md) submitted the normal form once. It could not verify a signed-in state and detected no recognized verification challenge. Cart testing stayed blocked. A visible verification challenge requires manual interaction.
+
+```powershell
+python automation/live_account.py --approved-login --manual-interaction
+```
+
+Use this command only when a new submission is authorized. The account runner uses a temporary Chrome context and emits a fixed-field JSON record. It captures no account screenshots.
 
 | Cases | Live disposition |
 | --- | --- |
 | AUTH-001, AUTH-002 | Passed in a combined guest check. The navigation exposed a masked password input. |
 | AUTH-003 | Not executed. Missing-field validation needs specific permission. |
 | AUTH-004 | Offline pass. Missing or placeholder credentials block live sign-in. |
-| AUTH-005, AUTH-007, AUTH-008 | Blocked by missing credentials. |
+| AUTH-005, AUTH-007 | Blocked after one submission. Signed-in UI was unverified. |
+| AUTH-008 | Blocked because a verified signed-in session was unavailable. |
 | AUTH-006 | Not executed. An invalid attempt needs separate permission. |
 | TC-011 | Not executed. Guest Add to Cart UI and its outcome remain unverified. |
-| TC-012–TC-015, TC-017–TC-021 | Blocked by missing credentials and unverified live cart selectors. No test item was created. |
+| TC-012–TC-015, TC-017–TC-021 | Blocked by unverified authentication and live cart selectors. No test item was created. |
 | TC-016 | Not executed. A known product-specific limit and separate authorization are required. |
 
 The [refined case inventory](traceability.md) links functional case IDs to acceptance criteria. Price totals in any future cart run must use the visible unit price and the selected quantity. The original cart contents must be captured before an authorized mutation.

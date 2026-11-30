@@ -47,3 +47,5 @@ Likelihood and impact each range from 1 to 3. Likelihood represents plausible ex
 | SEC-04 | TM-04 | Inspect a sanitized run archive and compare it to the intended export fields. | No account identifier, session data, or host metadata. The fixture archives omit hostnames. |
 | SEC-05 | TM-05 | Review an approved local run summary against the stated workload and availability requirements. | Observed error rate and response times with adequate sample context. Pending measurements. |
 | SEC-06 | TM-06 | Review the account ownership rule and existing owner and non-owner unit test evidence supplied by the service owner. | Access decisions match the defined rule. Pending design and test evidence. |
+
+The [live account record](../results/DARAZ-ACCOUNT/account.json) documents a single form submission without a verified signed-in state. SEC-01 therefore remains verified only on the fixture. This outcome does not establish a weakness in Daraz authentication.

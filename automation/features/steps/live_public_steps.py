@@ -81,11 +81,26 @@ def check_empty_search(context):
 def check_filters(context):
     context.public.select_brands(["hoco"])
     context.public.set_price_range(200, 1200)
-    query = parse_qs(urlsplit(context.public.page.url).query)
-    price_parameter = query.get("price") == ["200-1200"]
-    if not price_parameter:
-        expect(context.public.page.get_by_placeholder("Min", exact=True)).to_have_value("200")
-        expect(context.public.page.get_by_placeholder("Max", exact=True)).to_have_value("1200")
+    page = context.public.page
+    low = page.get_by_placeholder("Min", exact=True)
+    high = page.get_by_placeholder("Max", exact=True)
+    try:
+        # Accept either verified representation of the same exact range.
+        page.wait_for_function(
+            """() => new URLSearchParams(location.search).get('price') === '200-1200'
+                || (document.querySelector('input[placeholder="Min"]')?.value === '200'
+                    && document.querySelector('input[placeholder="Max"]')?.value === '1200')""",
+            timeout=7000,
+        )
+    finally:
+        query = parse_qs(urlsplit(page.url).query)
+        recognized_range = query.get("price") == ["200-1200"]
+        low_matches = low.is_visible() and low.input_value() == "200"
+        high_matches = high.is_visible() and high.input_value() == "1200"
+        context.observation = (
+            f"Range in URL: {recognized_range}. Minimum retained: {low_matches}. "
+            f"Maximum retained: {high_matches}."
+        )
     expect(context.public.page.get_by_role("checkbox", name="hoco", exact=True)).to_be_checked()
     prices = context.public.prices()
     assert all(200 <= price <= 1200 for price in prices), "A sampled price is outside the applied range."
@@ -94,7 +109,18 @@ def check_filters(context):
 
 @then("both public brand controls remain selected")
 def check_multiple_brands(context):
-    context.public.select_brands(["hoco", "KZ"])
+    try:
+        context.public.select_brands(["hoco", "KZ"])
+    finally:
+        page = context.public.page
+        states = []
+        for brand in ("hoco", "KZ"):
+            control = page.get_by_role("checkbox", name=brand, exact=True)
+            state = "not visible"
+            if control.count() == 1 and control.is_visible():
+                state = "checked" if control.is_checked() else "unchecked"
+            states.append(f"{brand}: {state}")
+        context.observation = ". ".join(states) + "."
 
 
 @then("the catalog exposes its reversed price-range response")
