@@ -29,3 +29,5 @@ Tests executed in Phase 2: 0. No execution outcome is claimed. No scenario was i
 | Section 11 AI Usage Policy | Five-rule draft ready. |
 
 See the [report handoff](../report/automation_handoff.md) for source links. This documentation batch generated no new execution evidence.
+
+The [integrated report draft](../report/report_draft.md), [case traceability](traceability.md), and [submission checklist](../report/submission_checklist.md) assemble verified content and identify the evidence still pending for the final PDF.
