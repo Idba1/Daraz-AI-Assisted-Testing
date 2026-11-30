@@ -8,6 +8,7 @@ from playwright.sync_api import expect
 
 class ProductSearchPage:
     def __init__(self, page):
+        self.page = page
         self.search_box = page.get_by_role("searchbox", name="Product keyword")
         self.search_button = page.get_by_role("button", name="Search", exact=True)
         self.results = page.get_by_role("region", name="Search results")
@@ -50,6 +51,13 @@ class ProductSearchPage:
 
     def prices(self):
         return [parse_price(text) for text in self.cards.get_by_test_id("price").all_text_contents()]
+
+    def open_product(self, title):
+        card = self.cards.filter(has=self.page.get_by_role("button", name=title, exact=True))
+        price = parse_price(card.get_by_test_id("price").inner_text())
+        brand = card.get_by_test_id("brand").inner_text()
+        card.get_by_role("button", name=title, exact=True).click()
+        return price, brand
 
 
 def parse_price(text):

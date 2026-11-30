@@ -7,7 +7,8 @@
 | 3 Environment | Verification complete | [Offline checks](environment.md) verified Python, Playwright, Behave, and the installed Chrome channel. Creating and provisioning a project-local virtual environment requires explicit approval. |
 | 4 Foundation | Complete | Implemented the approved offline foundation, verified three passing checks and the configuration-block path, and documented the [run results](foundation.md). |
 | 5A Product Discovery | Complete offline | Implemented and passed TC-001, TC-002, TC-005, and TC-008 against the [catalog fixture](product_discovery.md). Daraz locator verification requires separate approval. |
-| 5B–5E Feature implementation | Pending | Implement details, authentication, cart, and the approved local API case in order. |
+| 5B Product Details | Complete offline | Passed [TC-010](product_details.md) against the shared catalog fixture. Live Daraz locators remain unverified. |
+| 5C–5E Feature implementation | Pending | Implement authentication, cart, and the approved local API case in order. |
 | 6 Baseline run | Pending | Live groups and local API execution depend on their documented gates. |
 | 7 Review and correction | Pending | Preserve findings, verified changes, student verdicts, and controlled Test-the-Test evidence. |
 | 8 Final validation | Pending | Capture a comparable corrected run and assemble the report inputs. |
