@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+/results/runs/
+/evidence/private/
+storage_state*.json
+auth_state*.json
+*.har
