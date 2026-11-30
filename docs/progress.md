@@ -39,3 +39,5 @@ The [completion batch](completion_batch.md) adds a guarded local API checker, a 
 The [Daraz public live summary](../results/DARAZ-PUBLIC/README.md) records 14 executions across four serial batches. Eight functional cases and two guest login IDs passed by latest disposition. Two filter cases failed. Authenticated execution and cart cases remain pending credentials and verified live controls. The offline archives remain separate.
 
 On the subsequent authorized batch, [one account submission](../results/DARAZ-ACCOUNT/README.md) did not verify a signed-in state. The cart was left untouched. The [public filter diagnostic](../results/DARAZ-PUBLIC/filter-diagnostic/run.json) passed TC-005 and reproduced TC-006. A local Juice Shop listener and installed Docker, ZAP, or Locust were still unconfirmed. The [threat model](../security/threat_model.md) links the account evidence and keeps the fixture-only security conclusions bounded.
+
+The [headed manual sign-in runner](live_daraz.md#supervised-manual-sign-in) reached the normal Login modal and paused for operator confirmation. No automated submission ran. Signed-in verification and live cart controls remain pending.

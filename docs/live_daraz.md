@@ -22,6 +22,16 @@ python automation/live_account.py --approved-login --manual-interaction
 
 Use this command only when a new submission is authorized. The account runner uses a temporary Chrome context and emits a fixed-field JSON record. It captures no account screenshots.
 
+## Supervised manual sign-in
+
+```powershell
+python automation/manual_account.py --approved-manual
+```
+
+The headed runner opens the normal Login modal, then waits while the operator signs in directly in Chrome. Enter `SIGNED IN` at the console only after the signed-in page opens. The runner checks visible account indicators and keeps the same browser context open for supervised cart inspection. It records the authentication mode as manually assisted and never loads or submits local credentials. Cart inspection records control structure locally. Mutation cases still require verified live controls and an isolated temporary item.
+
+The [previous automated attempt](../results/DARAZ-ACCOUNT/account.json) remains separately archived. A pending manual session does not change its result.
+
 | Cases | Live disposition |
 | --- | --- |
 | AUTH-001, AUTH-002 | Passed in a combined guest check. The navigation exposed a masked password input. |
