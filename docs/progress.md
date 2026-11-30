@@ -31,3 +31,5 @@ Tests executed in Phase 2: 0. No execution outcome is claimed. No scenario was i
 See the [report handoff](../report/automation_handoff.md) for source links. This documentation batch generated no new execution evidence.
 
 The [integrated report draft](../report/report_draft.md), [case traceability](traceability.md), and [submission checklist](../report/submission_checklist.md) assemble verified content and identify the evidence still pending for the final PDF.
+
+A [15-page review PDF](../output/pdf/ST421_Report_Review_Draft.pdf) packages the available sections and supporting evidence. All pages were rendered and checked. The submission PDF remains pending the required evidence, student review, and final formatting.
