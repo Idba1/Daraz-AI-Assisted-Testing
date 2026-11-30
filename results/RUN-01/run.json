@@ -1,0 +1,260 @@
+{
+  "run_id": "offline-20261130T204950Z-0bff43c9",
+  "started_at": "2026-11-30T20:49:50.446364+00:00",
+  "finished_at": "2026-11-30T20:50:09.497704+00:00",
+  "counts": {
+    "PASSED": 15,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT EXECUTED": 0
+  },
+  "scenarios": [
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "AC_13",
+        "F_03",
+        "TC_012"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:49:50.447419+00:00",
+      "finished_at": "2026-11-30T20:49:52.182275+00:00",
+      "duration_seconds": 1.735,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "AC_18",
+        "F_03",
+        "TC_017"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:49:52.307720+00:00",
+      "finished_at": "2026-11-30T20:49:54.071056+00:00",
+      "duration_seconds": 1.763,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "AC_20",
+        "F_03",
+        "TC_019"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:49:54.192512+00:00",
+      "finished_at": "2026-11-30T20:49:55.919157+00:00",
+      "duration_seconds": 1.727,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "FW_001"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:49:56.071478+00:00",
+      "finished_at": "2026-11-30T20:49:56.072215+00:00",
+      "duration_seconds": 0.001,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "FW_002"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:49:56.072429+00:00",
+      "finished_at": "2026-11-30T20:49:56.072897+00:00",
+      "duration_seconds": 0.0,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "FW_003"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:49:56.073082+00:00",
+      "finished_at": "2026-11-30T20:49:56.605138+00:00",
+      "duration_seconds": 0.532,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "AUTH_002",
+        "F_03"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:49:56.703047+00:00",
+      "finished_at": "2026-11-30T20:49:57.235488+00:00",
+      "duration_seconds": 0.532,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "AUTH_004",
+        "F_03"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:49:57.332098+00:00",
+      "finished_at": "2026-11-30T20:49:57.332799+00:00",
+      "duration_seconds": 0.001,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "AUTH_005",
+        "F_03"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:49:57.333071+00:00",
+      "finished_at": "2026-11-30T20:49:58.843649+00:00",
+      "duration_seconds": 1.511,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "FW_AUTH_CHALLENGE",
+        "F_03"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:49:59.002534+00:00",
+      "finished_at": "2026-11-30T20:50:00.525146+00:00",
+      "duration_seconds": 1.523,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "AC_10",
+        "AC_11",
+        "F_02",
+        "TC_010"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:50:00.656417+00:00",
+      "finished_at": "2026-11-30T20:50:02.367013+00:00",
+      "duration_seconds": 1.711,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "AC_01",
+        "F_01",
+        "TC_001"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:50:02.508908+00:00",
+      "finished_at": "2026-11-30T20:50:04.043944+00:00",
+      "duration_seconds": 1.535,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "AC_02",
+        "F_01",
+        "TC_002"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:50:04.178420+00:00",
+      "finished_at": "2026-11-30T20:50:05.882011+00:00",
+      "duration_seconds": 1.704,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "AC_05",
+        "F_01",
+        "TC_005"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:50:06.009922+00:00",
+      "finished_at": "2026-11-30T20:50:07.699320+00:00",
+      "duration_seconds": 1.689,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    },
+    {
+      "run_id": "offline-20261130T204950Z-0bff43c9",
+      "identifiers": [
+        "AC_08",
+        "F_01",
+        "TC_008"
+      ],
+      "target": "offline",
+      "started_at": "2026-11-30T20:50:07.848190+00:00",
+      "finished_at": "2026-11-30T20:50:09.363530+00:00",
+      "duration_seconds": 1.515,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": []
+    }
+  ]
+}

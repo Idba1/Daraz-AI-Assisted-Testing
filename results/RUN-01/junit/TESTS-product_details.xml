@@ -1,0 +1,16 @@
+<testsuite name="product_details.Product Details against the offline fixture" tests="1" errors="0" failures="0" skipped="0" time="1.709603" timestamp="2026-12-01T02:50:02.507871"><testcase classname="product_details.Product Details against the offline fixture" name="Open the selected search result and verify its information" status="passed" time="1.709603"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC_010 @AC_10 @AC_11
+  Scenario: Open the selected search result and verify its information
+    Given the offline catalog is open ... passed in 0.514s
+    When I search the catalog for "headphones" ... passed in 0.980s
+    And I open the listing for "Studio headphones" ... passed in 0.190s
+    Then the product details match the selected listing ... passed in 0.005s
+    And the product details show its image, brand, and description "Over-ear wired headphones with a padded headband." ... passed in 0.021s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

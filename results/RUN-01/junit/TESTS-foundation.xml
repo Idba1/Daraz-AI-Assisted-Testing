@@ -1,0 +1,37 @@
+<testsuite name="foundation.Offline automation foundation" tests="3" errors="0" failures="0" skipped="0" time="0.532214" timestamp="2026-12-01T02:49:56.701878"><testcase classname="foundation.Offline automation foundation" name="Reject a base URL outside the approved homepage" status="passed" time="0.000386"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @FW_001
+  Scenario: Reject a base URL outside the approved homepage
+    Given an unapproved base URL ... passed in 0.000s
+    Then target validation rejects the URL without revealing it ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="foundation.Offline automation foundation" name="Reject live scenarios at the offline gate" status="passed" time="0.000199"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @FW_002
+  Scenario: Reject live scenarios at the offline gate
+    Given a scenario tagged for both offline and live execution ... passed in 0.000s
+    Then the offline gate rejects the scenario ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="foundation.Offline automation foundation" name="Open a local product fixture in isolated Chrome" status="passed" time="0.531629"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @FW_003
+  Scenario: Open a local product fixture in isolated Chrome
+    Given the offline product fixture is loaded ... passed in 0.511s
+    Then the product title and displayed price are visible ... passed in 0.021s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

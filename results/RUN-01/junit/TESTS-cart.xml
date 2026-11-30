@@ -1,0 +1,43 @@
+<testsuite name="cart.Shopping Cart against the offline fixture" tests="3" errors="0" failures="0" skipped="0" time="5.22207" timestamp="2026-12-01T02:49:56.070161"><testcase classname="cart.Shopping Cart against the offline fixture" name="Add a product configuration to the cart" status="passed" time="1.733926"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC_012 @AC_13
+  Scenario: Add a product configuration to the cart
+    Given the offline cart starts with the "empty" baseline ... passed in 0.530s
+    When I add the fixture product "Studio headphones" in "Black" ... passed in 0.981s
+    Then the cart shows confirmation and the added item at quantity one ... passed in 0.013s
+    And removing the test item restores the baseline ... passed in 0.210s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="cart.Shopping Cart against the offline fixture" name="Update quantity and calculate subtotal with an unrelated item present" status="passed" time="1.762221"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC_017 @AC_18
+  Scenario: Update quantity and calculate subtotal with an unrelated item present
+    Given the offline cart starts with the "existing-item" baseline ... passed in 0.551s
+    When I add the fixture product "Studio headphones" in "Black" ... passed in 0.946s
+    And I select the test item with quantity 3 ... passed in 0.220s
+    Then the selected subtotal equals its displayed unit price times 3 ... passed in 0.007s
+    And removing the test item restores the baseline ... passed in 0.038s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="cart.Shopping Cart against the offline fixture" name="Remove the final test item from a previously empty cart" status="passed" time="1.725923"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC_019 @AC_20
+  Scenario: Remove the final test item from a previously empty cart
+    Given the offline cart starts with the "empty" baseline ... passed in 0.520s
+    When I add the fixture product "Studio headphones" in "Black" ... passed in 0.979s
+    Then removing the test item restores the baseline ... passed in 0.226s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
