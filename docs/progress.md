@@ -47,3 +47,5 @@ A later [signed-in Chrome cart check](../results/DARAZ-ACCOUNT/supervised-cart.m
 The follow-up verified repeat add, the minimum quantity, zero rejection, and success-popup dismissal. The zero test had a transient display inconsistency. Cleanup restored the two baseline lines. Empty-cart and Continue Shopping remain untested.
 
 An offline fixture run on 3 December 2026 passed TC-015 for `00`, TC-019 for the empty state, and TC-020 for Continue Shopping. The full offline suite passed 17 scenarios and 56 steps. Daraz live verification for `00`, Empty Cart, and Continue Shopping remains pending. The signed-in Chrome window was minimized and no live cart changes ran.
+
+The documentation reconciliation merged the supplied case matrix, report draft, evidence index, and checklist. It preserved the 54 teacher headings in the private report and archived the [genuine extended regression JSON](../results/OFFLINE-CART-REGRESSION/run.json) separately. The 3 December local inventory found zero listeners on ports 3000, 8080, and 8089, no local lab evidence files, and no Docker, Podman, ZAP, or Locust command on PATH. No API request, scan, or load test ran.

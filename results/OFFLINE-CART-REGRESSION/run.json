@@ -1,0 +1,311 @@
+{
+  "run_id": "offline-20261202T180846Z-2c007685",
+  "started_at": "2026-12-02T18:08:46.051336+00:00",
+  "finished_at": "2026-12-02T18:09:00.379603+00:00",
+  "counts": {
+    "PASSED": 17,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT EXECUTED": 0
+  },
+  "scenarios": [
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AC_13",
+        "F_03",
+        "TC_012"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:46.052331+00:00",
+      "finished_at": "2026-12-02T18:08:47.071846+00:00",
+      "duration_seconds": 1.02,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AC_18",
+        "F_03",
+        "TC_017"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:47.226110+00:00",
+      "finished_at": "2026-12-02T18:08:48.176632+00:00",
+      "duration_seconds": 0.951,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AC_20",
+        "F_03",
+        "TC_019"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:48.316601+00:00",
+      "finished_at": "2026-12-02T18:08:49.258832+00:00",
+      "duration_seconds": 0.942,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AC_16",
+        "F_03",
+        "TC_015"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:49.399906+00:00",
+      "finished_at": "2026-12-02T18:08:50.342572+00:00",
+      "duration_seconds": 0.943,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AC_21",
+        "F_03",
+        "TC_020"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:50.486157+00:00",
+      "finished_at": "2026-12-02T18:08:51.423643+00:00",
+      "duration_seconds": 0.937,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "FW_001"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:51.562944+00:00",
+      "finished_at": "2026-12-02T18:08:51.563782+00:00",
+      "duration_seconds": 0.001,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "FW_002"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:51.563987+00:00",
+      "finished_at": "2026-12-02T18:08:51.564524+00:00",
+      "duration_seconds": 0.001,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "FW_003"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:51.564714+00:00",
+      "finished_at": "2026-12-02T18:08:52.144294+00:00",
+      "duration_seconds": 0.58,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AUTH_002",
+        "F_03"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:52.261017+00:00",
+      "finished_at": "2026-12-02T18:08:52.834138+00:00",
+      "duration_seconds": 0.573,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AUTH_004",
+        "F_03"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:52.943059+00:00",
+      "finished_at": "2026-12-02T18:08:52.943794+00:00",
+      "duration_seconds": 0.001,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AUTH_005",
+        "F_03"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:52.944059+00:00",
+      "finished_at": "2026-12-02T18:08:53.832538+00:00",
+      "duration_seconds": 0.888,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "FW_AUTH_CHALLENGE",
+        "F_03"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:53.968340+00:00",
+      "finished_at": "2026-12-02T18:08:54.841074+00:00",
+      "duration_seconds": 0.873,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AC_10",
+        "AC_11",
+        "F_02",
+        "TC_010"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:54.972342+00:00",
+      "finished_at": "2026-12-02T18:08:55.942347+00:00",
+      "duration_seconds": 0.97,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AC_01",
+        "F_01",
+        "TC_001"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:56.089080+00:00",
+      "finished_at": "2026-12-02T18:08:57.020906+00:00",
+      "duration_seconds": 0.932,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AC_02",
+        "F_01",
+        "TC_002"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:57.151989+00:00",
+      "finished_at": "2026-12-02T18:08:58.084960+00:00",
+      "duration_seconds": 0.933,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AC_05",
+        "F_01",
+        "TC_005"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:58.266911+00:00",
+      "finished_at": "2026-12-02T18:08:59.201053+00:00",
+      "duration_seconds": 0.934,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    },
+    {
+      "run_id": "offline-20261202T180846Z-2c007685",
+      "identifiers": [
+        "AC_08",
+        "F_01",
+        "TC_008"
+      ],
+      "target": "offline",
+      "started_at": "2026-12-02T18:08:59.363406+00:00",
+      "finished_at": "2026-12-02T18:09:00.246038+00:00",
+      "duration_seconds": 0.883,
+      "native_status": "passed",
+      "academic_status": "PASSED",
+      "failure_category": null,
+      "reason": null,
+      "evidence_ids": [],
+      "observation": null
+    }
+  ]
+}

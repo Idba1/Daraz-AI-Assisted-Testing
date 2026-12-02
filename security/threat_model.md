@@ -49,3 +49,5 @@ Likelihood and impact each range from 1 to 3. Likelihood represents plausible ex
 | SEC-06 | TM-06 | Review the account ownership rule and existing owner and non-owner unit test evidence supplied by the service owner. | Access decisions match the defined rule. Pending design and test evidence. |
 
 The [live account record](../results/DARAZ-ACCOUNT/account.json) documents a single form submission without a verified signed-in state. SEC-01 therefore remains verified only on the fixture. This outcome does not establish a weakness in Daraz authentication.
+
+The [supervised live cart run](../results/DARAZ-ACCOUNT/supervised-cart.md) later verified a visible signed-in state after manual sign-in and checked selected cart arithmetic. This supplies UI evidence for part of TM-02. Security controls and threat ratings still require independent evidence.

@@ -44,4 +44,4 @@ Use [RUN-01](../results/RUN-01/README.md), [RUN-02](../results/RUN-02/README.md)
 
 ## Remaining submission work
 
-Authenticated Daraz execution, live filter follow-up, the authorized local API check, and student review are still open. The private Word and PDF review drafts include the guest run evidence. The final submission PDF remains pending.
+The [supervised cart run](../results/DARAZ-ACCOUNT/supervised-cart.md) followed manual sign-in and preserved the two original lines. The [extended offline regression](../results/OFFLINE-CART-REGRESSION/run.json) passed 17 scenarios. Live `00`, the empty-cart path, local lab execution, and student review remain open. The private exports remain Review Drafts.

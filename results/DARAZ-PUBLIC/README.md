@@ -10,7 +10,7 @@ The authorized guest checks ran on 1 December 2026 in Dhaka time. Runs used Chro
 | [Filter and guest login](filter-login/run.json) | TC-005, AUTH-001 and AUTH-002 in one scenario | 1 | 1 | 0 |
 | [Filter diagnostic](filter-diagnostic/run.json) | TC-005, TC-006 | 1 | 1 | 0 |
 
-The retained public runs contain 16 scenario executions, with 10 passed and 6 failed including repeats. By latest live disposition across all 29 identifiers, 11 passed, 1 failed, 12 were blocked by prerequisites, and 5 were not executed. The account submission is archived separately. The Behave CLI reports tag-excluded scenarios as skipped per batch. The JSON counts only selected cases. The batch scopes differed.
+The retained public runs contain 16 scenario executions, with 10 passed and 6 failed including repeats. At the time of this public archive, across all 29 identifiers, 11 passed, 1 failed, 12 were blocked by prerequisites, and 5 were unexecuted. See the later [case matrix](../../docs/traceability.md) for current dispositions. The Behave CLI reports tag-excluded scenarios as skipped per batch. The JSON counts only selected cases. The batch scopes differed.
 
 | Latest case | Outcome and actual observation |
 | --- | --- |

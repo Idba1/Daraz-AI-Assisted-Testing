@@ -22,9 +22,11 @@ Add `--headed` to display Chrome. Generated JSON and Markdown reports go under `
 | Framework design and execution prerequisites | [Implementation plan](docs/implementation_plan.md) |
 | Test cases and page objects | [Features](automation/features) and [page objects](automation/pages) |
 | Baseline and corrected results | [RUN-01](results/RUN-01/README.md) and [RUN-02](results/RUN-02/README.md) |
+| Later offline cart regression | [17-scenario run record](results/OFFLINE-CART-REGRESSION/run.json) |
 | Live public results and permissions | [Live summary](results/DARAZ-PUBLIC/README.md) and [execution guide](docs/live_daraz.md) |
+| Supervised live cart | [Signed-in cart checks and cleanup](results/DARAZ-ACCOUNT/supervised-cart.md) |
 | Review, corrections, and Test-the-Test | [Phase 7 review](reviews/phase7.md) |
 | Report sections and remaining evidence | [Report handoff](report/automation_handoff.md) |
 | Status | [Progress tracker](docs/progress.md) |
 
-Live login and cart mutation need local test credentials and a verified live workflow. The [local API record](docs/local_api.md) lists the required endpoint contract and course confirmation.
+The supervised live cart checks followed manual sign-in. The [local API record](docs/local_api.md) lists the required endpoint contract and course confirmation.
