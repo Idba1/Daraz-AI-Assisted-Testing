@@ -1,0 +1,761 @@
+# **Prompt P1 — AI-Assisted Requirement Analysis**
+
+**Project Title:** AI-Assisted End-to-End Software Testing of Daraz Bangladesh\
+**Course:** ST421 — Testing with Generative AI\
+**Application Under Test (AUT):** [Daraz Bangladesh](https://www.daraz.com.bd/?utm_source=chatgpt.com)\
+**Activity:** AI-Assisted Functional Requirement Analysis\
+**Analysis Type:** Black-Box Requirement Analysis\
+**Execution Status:** Not Executed
+
+## **Scope of Analysis**
+
+The requirement analysis focuses on three selected functional areas of the Daraz Bangladesh e-commerce application.
+
+| Feature ID | Feature           | Functional scope                                                 |
+| ---------- | ----------------- | ---------------------------------------------------------------- |
+| F01        | Product Discovery | Product search, filtering and sorting                            |
+| F02        | Product Details   | Product information, price, availability and variant selection   |
+| F03        | Shopping Cart     | Adding, updating and removing products, and subtotal calculation |
+
+### **Requirement classification**
+
+To avoid presenting assumed application behaviour as official Daraz requirements, the following classifications are used throughout the analysis.
+
+| Code | Classification                 | Meaning                                                                                     |
+| ---- | ------------------------------ | ------------------------------------------------------------------------------------------- |
+| CE   | Confirmed Customer Expectation | Explicitly provided in the project input, but not necessarily an official Daraz requirement |
+| CR   | Candidate Requirement          | Proposed functional requirement derived from customer expectations                          |
+| CA   | Candidate Assumption           | Reasonable assumption that requires validation                                              |
+| RV   | Requires Verification          | Application-specific behaviour that has not been confirmed                                  |
+
+No live testing, security scanning, load testing or source code inspection has been performed. All requirements, acceptance criteria and test scenarios below are analytical outputs rather than verified execution results.
+
+## **1. User Stories**
+
+### **1.1 Product Discovery**
+
+| Story ID | User story                                                                                                            |
+| -------- | --------------------------------------------------------------------------------------------------------------------- |
+| US-01    | As a customer, I want to search for products using relevant keywords so that I can find products matching my needs.   |
+| US-02    | As a customer, I want meaningful feedback for empty or invalid search inputs so that I can understand how to proceed. |
+| US-03    | As a customer, I want to filter products by available attributes so that I can narrow down search results.            |
+| US-04    | As a customer, I want to sort products using available sorting options so that I can compare products efficiently.    |
+
+### **1.2 Product Details**
+
+| Story ID | User story                                                                                                            |
+| -------- | --------------------------------------------------------------------------------------------------------------------- |
+| US-05    | As a customer, I want to view sufficient product information so that I can make an informed purchase decision.        |
+| US-06    | As a customer, I want to select available product variants so that I can choose my preferred product configuration.   |
+| US-07    | As a customer, I want to know the product's price and availability so that I can determine whether I can purchase it. |
+
+### **1.3 Shopping Cart**
+
+| Story ID | User story                                                                                                                    |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| US-08    | As a customer, I want to add an available product to my shopping cart so that I can purchase it later.                        |
+| US-09    | As a customer, I want to update product quantities so that I can purchase the required number of items.                       |
+| US-10    | As a customer, I want to remove unwanted products from my cart so that it contains only my preferred items.                   |
+| US-11    | As a customer, I want accurate cart subtotals so that I can understand the cost of my selected products.                      |
+| US-12    | As a customer, I want meaningful feedback after cart operations so that I can understand whether an operation was successful. |
+
+## **2. Candidate Functional Requirements**
+
+The following requirements represent proposed, testable system behaviour. They are not claimed to be officially documented Daraz specifications.
+
+### **2.1 Product Discovery**
+
+| Requirement ID | Candidate functional requirement                                                                          | Basis | Priority |
+| -------------- | --------------------------------------------------------------------------------------------------------- | ----- | -------- |
+| FR-PD-01       | The system shall allow customers to search using product-related keywords.                                | CE    | High     |
+| FR-PD-02       | The system shall return product results relevant to the submitted search query.                           | CE    | High     |
+| FR-PD-03       | The system shall handle empty and whitespace-only search inputs without producing an application error.   | CE    | High     |
+| FR-PD-04       | The system shall provide an understandable response when no matching products are found.                  | CR    | Medium   |
+| FR-PD-05       | The system shall allow customers to apply available product filters.                                      | CE    | High     |
+| FR-PD-06       | The displayed results shall satisfy the documented or agreed filtering conditions.                        | CE    | High     |
+| FR-PD-07       | The system shall maintain a consistent filter-selection state according to the supported selection rules. | CR    | High     |
+| FR-PD-08       | The system shall arrange applicable results according to the selected sorting option.                     | CE    | High     |
+| FR-PD-09       | The system shall allow customers to remove applied filters and update the results accordingly.            | CA    | Medium   |
+| FR-PD-10       | The system shall safely handle unusual characters and unsupported search inputs.                          | CR    | High     |
+
+### **2.2 Product Details**
+
+| Requirement ID | Candidate functional requirement                                                                                                        | Basis | Priority |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----- | -------- |
+| FR-DT-01       | The system shall display the details corresponding to the selected product.                                                             | CE    | High     |
+| FR-DT-02       | The product details page shall display sufficient available information, including product identity, price and relevant specifications. | CE    | High     |
+| FR-DT-03       | The system shall display applicable product images and descriptions when available.                                                     | CR    | Medium   |
+| FR-DT-04       | The system shall allow customers to select supported product variants when applicable.                                                  | CA    | High     |
+| FR-DT-05       | The displayed price and availability shall remain consistent with the selected product configuration.                                   | CR    | High     |
+| FR-DT-06       | The system shall prevent successful addition of unavailable or invalid product configurations.                                          | CA    | High     |
+| FR-DT-07       | The system shall request any mandatory product selection before completing an add-to-cart operation.                                    | CA    | High     |
+
+### **2.3 Shopping Cart**
+
+| Requirement ID | Candidate functional requirement                                                                                               | Basis | Priority |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----- | -------- |
+| FR-SC-01       | The system shall allow eligible products to be added to the shopping cart.                                                     | CE    | High     |
+| FR-SC-02       | The cart shall display the correct product identity, selected configuration, quantity and applicable unit price.               | CR    | High     |
+| FR-SC-03       | The system shall allow customers to modify cart quantities within supported limits.                                            | CE    | High     |
+| FR-SC-04       | The system shall prevent invalid or unsupported quantity states.                                                               | CR    | High     |
+| FR-SC-05       | The system shall allow customers to remove products from the shopping cart.                                                    | CE    | High     |
+| FR-SC-06       | The system shall calculate product line subtotals accurately.                                                                  | CE    | High     |
+| FR-SC-07       | The system shall update relevant cart subtotals after quantity changes and product removal.                                    | CE    | High     |
+| FR-SC-08       | The system shall provide an understandable indication when the shopping cart is empty.                                         | CR    | Medium   |
+| FR-SC-09       | The system shall communicate successful or unsuccessful cart operations through meaningful feedback.                           | CR    | Medium   |
+| FR-SC-10       | Cart operations shall maintain consistent product quantities and subtotal values without unintended duplication or corruption. | CR    | High     |
+
+**Total candidate functional requirements: 27.**
+
+The priorities are analyst-proposed testing priorities, not official Daraz business priorities.
+
+## **3. Candidate Business Rules**
+
+The following business rules are proposed to support requirement analysis. Their exact implementation must be verified before being treated as confirmed application behaviour.
+
+| Rule ID | Candidate business rule                                                                                | Status |
+| ------- | ------------------------------------------------------------------------------------------------------ | ------ |
+| BR-01   | Search results should have a meaningful relationship with the submitted keyword.                       | CE     |
+| BR-02   | Empty or whitespace-only search input should not cause an application failure.                         | CR     |
+| BR-03   | Filtered results should satisfy the applicable selected filtering conditions.                          | CE     |
+| BR-04   | Multiple-filter selection should follow a consistent single-selection or multiple-selection policy.    | RV     |
+| BR-05   | Products should follow the selected sorting order within its applicable result scope.                  | CE     |
+| BR-06   | The product details displayed should correspond to the selected product.                               | CR     |
+| BR-07   | Mandatory product variants must be selected before adding a product to the cart.                       | CA     |
+| BR-08   | Unavailable products or configurations should not be successfully added to the cart.                   | CA     |
+| BR-09   | Cart quantities should be positive integers within the permitted limits.                               | CA     |
+| BR-10   | Maximum purchase quantities may depend on available stock and purchase restrictions.                   | RV     |
+| BR-11   | Repeated addition of an identical product configuration should follow a consistent cart policy.        | RV     |
+| BR-12   | Product line subtotals should reflect the applicable unit price and quantity.                          | CE     |
+| BR-13   | The cart subtotal should be recalculated after relevant cart modifications.                            | CE     |
+| BR-14   | Product removal should update the corresponding cart contents and subtotal.                            | CR     |
+| BR-15   | Success and failure notifications should accurately represent the outcome of the associated operation. | CR     |
+| BR-16   | Notification dismissal behaviour should follow a consistent usability policy.                          | RV     |
+| BR-17   | Login requirements and cart persistence should follow the application's supported session policy.      | RV     |
+
+### **3.1 Proposed subtotal calculation model**
+
+For products without additional discounts or adjustments, the following calculation model can be used as a candidate test oracle.
+
+\\[ \text{Line Subtotal}=\text{Unit Price}\times\text{Quantity} \\]
+
+\\[ \text{Cart Subtotal}=\sum\_{i=1}^{n}(P_i\times Q_i) \\]
+
+Where:
+
+- \\(P_i\\) represents the applicable unit price of product \\(i\\).
+- \\(Q_i\\) represents the quantity of product \\(i\\).
+- \\(n\\) represents the number of applicable cart lines included in the subtotal.
+
+**Illustrative test data:**
+
+| Product               | Unit price | Quantity | Expected line subtotal |
+| --------------------- | ---------- | -------- | ---------------------- |
+| Product A             | ৳500       | 2        | ৳1,000                 |
+| Product B             | ৳300       | 3        | ৳900                   |
+| Product C             | ৳200       | 1        | ৳200                   |
+| **Expected subtotal** |            |          | **৳2,100**             |
+
+The calculation excludes shipping charges, vouchers, additional discounts and other adjustments. Whether the subtotal includes all cart items or only selected items requires verification.
+
+These prices are synthetic test data, not actual Daraz product prices.
+
+## **4. Ambiguities and Clarification Questions**
+
+Requirement ambiguities must be identified before finalizing expected results. Otherwise, legitimate application behaviour may incorrectly be reported as a software defect.
+
+| ID    | Feature         | Clarification question                                                                       | Priority |
+| ----- | --------------- | -------------------------------------------------------------------------------------------- | -------- |
+| AQ-01 | Search          | What should happen when the search button is clicked with an empty search field?             | High     |
+| AQ-02 | Search          | Should whitespace-only input be treated as empty input?                                      | High     |
+| AQ-03 | Search          | What are the minimum and maximum permitted search keyword lengths?                           | Medium   |
+| AQ-04 | Search          | Are Bangla, English, mixed-language and special-character searches supported?                | Medium   |
+| AQ-05 | Search          | Should spelling mistakes trigger suggestions, approximate matches or a no-results response?  | Medium   |
+| AQ-06 | Search          | How is search relevance defined for exact, partial and related keyword matches?              | High     |
+| AQ-07 | Filter          | Can customers select multiple brands simultaneously?                                         | High     |
+| AQ-08 | Filter          | Are multiple selections within the same filter combined using AND or OR logic?               | High     |
+| AQ-09 | Filter          | Are filters from different categories combined using AND logic?                              | High     |
+| AQ-10 | Filter          | What should happen when the minimum price exceeds the maximum price?                         | High     |
+| AQ-11 | Filter          | Are minimum and maximum price boundaries inclusive?                                          | Medium   |
+| AQ-12 | Sort            | Does sorting apply to all results, only the current page or only non-sponsored products?     | High     |
+| AQ-13 | Product Details | Which product information fields are mandatory?                                              | Medium   |
+| AQ-14 | Product Details | Must customers explicitly select a variant, or can a default variant be used?                | High     |
+| AQ-15 | Product Details | Should the displayed price and availability change when a variant is selected?               | High     |
+| AQ-16 | Shopping Cart   | Is authentication required before adding products to the cart?                               | High     |
+| AQ-17 | Shopping Cart   | What are the minimum and maximum permitted quantities?                                       | High     |
+| AQ-18 | Shopping Cart   | What happens when the requested quantity exceeds available stock?                            | High     |
+| AQ-19 | Shopping Cart   | Does adding the same product and variant increase quantity or create a separate cart entry?  | High     |
+| AQ-20 | Shopping Cart   | Should a quantity of zero remove the product or be rejected?                                 | High     |
+| AQ-21 | Shopping Cart   | Should the add-to-cart success notification close automatically or require manual dismissal? | Medium   |
+| AQ-22 | Shopping Cart   | Should the cart persist after refreshing, closing the browser or logging out?                | Medium   |
+| AQ-23 | Shopping Cart   | Does the subtotal include all cart products or only selected products?                       | High     |
+| AQ-24 | Shopping Cart   | How are promotional prices, vouchers and rounding applied to the subtotal?                   | High     |
+| AQ-25 | Shopping Cart   | Is a confirmation required before removing a product?                                        | Medium   |
+
+All clarification questions remain open at the requirement analysis stage.
+
+In particular, the absence of an empty-search warning, single-brand selection or a manually dismissed notification should not automatically be classified as a defect without an established expected behaviour.
+
+## **5. Given-When-Then Acceptance Criteria**
+
+Acceptance criteria define measurable conditions under which candidate requirements may be considered satisfied.
+
+### **5.1 Product Discovery**
+
+**AC-PD-01 — Valid Product Search**
+
+Requirements: FR-PD-01, FR-PD-02
+
+**Given** the customer is on a page containing the search field,
+
+**When** the customer enters a valid product keyword and submits the search,
+
+**Then** the system should display relevant product results when matching products are available.
+
+**AC-PD-02 — Empty Search Input**
+
+Requirement: FR-PD-03
+
+**Given** the search field is empty or contains only whitespace,
+
+**When** the customer attempts to search,
+
+**Then** the system should remain stable and respond according to the agreed empty-input policy.
+
+Exact response requires verification.
+
+**AC-PD-03 — No Matching Products**
+
+Requirement: FR-PD-04
+
+**Given** the customer enters a keyword with no matching products,
+
+**When** the search is submitted,
+
+**Then** the system should communicate the absence of matching results or provide clearly identified alternatives.
+
+**AC-PD-04 — Apply Product Filter**
+
+Requirements: FR-PD-05, FR-PD-06
+
+**Given** search results and an applicable filter are available,
+
+**When** the customer selects the filter,
+
+**Then** the applicable displayed products should satisfy the selected filtering condition.
+
+**AC-PD-05 — Multiple Filter Selection**
+
+Requirement: FR-PD-07
+
+**Given** multiple filter options are available,
+
+**When** the customer selects more than one option,
+
+**Then** the selection state and displayed results should follow the agreed filter-selection policy consistently.
+
+Single-selection versus multiple-selection support requires verification.
+
+**AC-PD-06 — Product Sorting**
+
+Requirement: FR-PD-08
+
+**Given** search results and a sorting option are available,
+
+**When** the customer applies the sorting option,
+
+**Then** the applicable results should follow the selected sorting order.
+
+**AC-PD-07 — Remove Applied Filter**
+
+Requirement: FR-PD-09
+
+**Given** a product filter is applied,
+
+**When** the customer removes that filter using a supported control,
+
+**Then** the filter should no longer restrict the displayed results, while other active conditions remain applicable.
+
+**AC-PD-08 — Unusual Search Input**
+
+Requirement: FR-PD-10
+
+**Given** the search field is available,
+
+**When** the customer enters unusual characters or unsupported input,
+
+**Then** the application should handle the input safely without unexpected execution, application failure or disclosure of sensitive internal information.
+
+### **5.2 Product Details**
+
+**AC-DT-01 — Open Product Details**
+
+Requirements: FR-DT-01, FR-DT-02, FR-DT-03
+
+**Given** a product is displayed in the search results,
+
+**When** the customer opens the product,
+
+**Then** the corresponding product details and available product information should be displayed.
+
+**AC-DT-02 — Select Product Variant**
+
+Requirement: FR-DT-04
+
+**Given** a product supports selectable variants,
+
+**When** the customer selects an available variant,
+
+**Then** the selected configuration should be clearly represented.
+
+**AC-DT-03 — Variant Price and Availability**
+
+Requirement: FR-DT-05
+
+**Given** product configurations have different prices or availability,
+
+**When** the customer changes the selected configuration,
+
+**Then** the displayed price and availability should correspond to that configuration.
+
+**AC-DT-04 — Unavailable Product**
+
+Requirement: FR-DT-06
+
+**Given** a product configuration is unavailable,
+
+**When** the customer attempts to add it to the cart,
+
+**Then** the system should prevent an invalid cart addition and provide appropriate feedback.
+
+**AC-DT-05 — Missing Mandatory Variant**
+
+Requirement: FR-DT-07
+
+**Given** a product requires a variant selection and no valid default is selected,
+
+**When** the customer attempts to add the product to the cart,
+
+**Then** the system should request the required selection before completing the operation.
+
+### **5.3 Shopping Cart**
+
+**AC-SC-01 — Add Product to Cart**
+
+Requirements: FR-SC-01, FR-SC-02
+
+**Given** an eligible product is available and all prerequisites are satisfied,
+
+**When** the customer adds the product to the cart,
+
+**Then** the cart should reflect the correct product, configuration, quantity and applicable price.
+
+**AC-SC-02 — Update Product Quantity**
+
+Requirements: FR-SC-03, FR-SC-07
+
+**Given** the cart contains an available product,
+
+**When** the customer changes its quantity to a permitted value,
+
+**Then** the updated quantity and relevant subtotal should be displayed correctly.
+
+**AC-SC-03 — Invalid Product Quantity**
+
+Requirement: FR-SC-04
+
+**Given** a product exists in the cart,
+
+**When** the customer attempts to set an unsupported quantity through an available interface,
+
+**Then** the system should prevent the invalid quantity from being accepted as a cart quantity.
+
+**AC-SC-04 — Remove Product**
+
+Requirements: FR-SC-05, FR-SC-07
+
+**Given** the shopping cart contains a product,
+
+**When** the customer completes the product removal operation,
+
+**Then** the product should be removed and the applicable subtotal recalculated.
+
+**AC-SC-05 — Verify Subtotal**
+
+Requirement: FR-SC-06
+
+**Given** the cart contains products with known applicable prices and quantities,
+
+**When** the customer views the cart,
+
+**Then** the displayed subtotals should match the agreed calculation rules.
+
+**AC-SC-06 — Empty Shopping Cart**
+
+Requirement: FR-SC-08
+
+**Given** the shopping cart contains exactly one product line,
+
+**When** the customer removes that product,
+
+**Then** the system should display an understandable empty-cart state without stale product subtotals.
+
+**AC-SC-07 — Cart Operation Feedback**
+
+Requirement: FR-SC-09
+
+**Given** the customer initiates a cart operation,
+
+**When** the operation completes successfully or unsuccessfully,
+
+**Then** the displayed feedback should accurately communicate its outcome.
+
+**AC-SC-08 — Repeated Cart Operation**
+
+Requirement: FR-SC-10
+
+**Given** a product configuration already exists in the cart,
+
+**When** the customer intentionally adds the identical configuration again,
+
+**Then** the cart should follow the agreed repeated-addition policy without unintended duplication, quantity corruption or subtotal inconsistency.
+
+## **6. Positive Test Scenarios**
+
+Positive testing evaluates whether the application supports valid customer actions under expected operating conditions.
+
+### **6.1 Product Discovery**
+
+| Scenario ID | Test scenario and input                                            | Candidate expected result                                    |
+| ----------- | ------------------------------------------------------------------ | ------------------------------------------------------------ |
+| PT-PD-01    | Search using a valid product keyword, such as `Laptop`.            | Relevant results are displayed if matching products exist.   |
+| PT-PD-02    | Search using a valid multi-word keyword, such as `Wireless Mouse`. | Results meaningfully relate to the search query.             |
+| PT-PD-03    | Apply an available brand filter.                                   | Applicable results satisfy the selected brand condition.     |
+| PT-PD-04    | Apply an available valid price range.                              | Applicable product prices satisfy the selected range.        |
+| PT-PD-05    | Apply supported filters from different categories.                 | Results satisfy the agreed combination rules.                |
+| PT-PD-06    | Select multiple brands when supported.                             | Selected brands remain consistent with the supported policy. |
+| PT-PD-07    | Apply price low-to-high sorting when available.                    | Applicable prices follow a non-decreasing order.             |
+| PT-PD-08    | Apply price high-to-low sorting when available.                    | Applicable prices follow a non-increasing order.             |
+| PT-PD-09    | Remove an applied filter using a supported control.                | Results update according to the remaining active conditions. |
+
+### **6.2 Product Details**
+
+| Scenario ID | Test scenario and input                                              | Candidate expected result                                      |
+| ----------- | -------------------------------------------------------------------- | -------------------------------------------------------------- |
+| PT-DT-01    | Open a product from search results.                                  | The corresponding product details page is displayed.           |
+| PT-DT-02    | View available product information.                                  | Applicable title, price, description and images are displayed. |
+| PT-DT-03    | Select an available product variant.                                 | The selected configuration is represented correctly.           |
+| PT-DT-04    | Switch between variants with different prices or stock availability. | Applicable price and availability update consistently.         |
+
+### **6.3 Shopping Cart**
+
+| Scenario ID | Test scenario and input                                                    | Candidate expected result                                |
+| ----------- | -------------------------------------------------------------------------- | -------------------------------------------------------- |
+| PT-SC-01    | Add an eligible available product to the cart.                             | Correct product information appears in the cart.         |
+| PT-SC-02    | Add two different eligible products.                                       | Both intended products are represented correctly.        |
+| PT-SC-03    | Increase the quantity within permitted limits.                             | Quantity and relevant subtotal increase correctly.       |
+| PT-SC-04    | Decrease the quantity within permitted limits.                             | Quantity and relevant subtotal decrease correctly.       |
+| PT-SC-05    | Remove one product from a multi-product cart.                              | The intended product is removed and totals update.       |
+| PT-SC-06    | Remove the last product from the cart.                                     | An empty-cart state is displayed.                        |
+| PT-SC-07    | Compare displayed subtotals with independently calculated expected values. | Applicable subtotals match the calculation rules.        |
+| PT-SC-08    | Observe feedback after a successful cart operation.                        | The feedback accurately represents success.              |
+| PT-SC-09    | Add the same product configuration more than once.                         | The cart follows the confirmed repeated-addition policy. |
+
+**Total positive test scenarios: 22.**
+
+Execution status: Not Executed.
+
+## **7. Negative Test Scenarios**
+
+Negative testing evaluates how the application is expected to respond to invalid, unsupported or unexpected customer actions.
+
+| Scenario ID | Test scenario and input                                                                                 | Candidate expected result                                                            |
+| ----------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| NT-PD-01    | Submit an empty search field.                                                                           | Safe and consistent response according to the empty-search policy.                   |
+| NT-PD-02    | Submit a whitespace-only search.                                                                        | Input is handled without application failure.                                        |
+| NT-PD-03    | Search using a keyword confirmed to have no matching products.                                          | An understandable no-match response or identified alternatives appear.               |
+| NT-PD-04    | Search using unusual punctuation, such as `@#$%`.                                                       | Safe input handling without unexpected application failure.                          |
+| NT-PD-05    | Enter minimum price greater than maximum price, if price inputs are supported.                          | The invalid range is handled according to the agreed validation policy.              |
+| NT-PD-06    | Apply valid filters that produce no matching products.                                                  | The system communicates the empty filtered-result state.                             |
+| NT-PD-07    | Provide harmless text resembling markup, such as `<escape><b>test</b></escape>`.                        | Input is treated safely as data rather than executable content.                      |
+| NT-DT-01    | Attempt to add a product without a mandatory variant selection.                                         | Required selection is requested before addition.                                     |
+| NT-DT-02    | Attempt to add an unavailable product configuration.                                                    | Invalid product addition is prevented.                                               |
+| NT-DT-03    | Attempt to select an unavailable variant through supported controls.                                    | The unavailable configuration cannot produce a valid purchase state.                 |
+| NT-SC-01    | Attempt to enter quantity zero through an available input.                                              | The system removes or rejects the quantity according to the confirmed policy.        |
+| NT-SC-02    | Attempt to enter a negative quantity.                                                                   | An invalid negative cart quantity is not accepted.                                   |
+| NT-SC-03    | Attempt to enter a non-numeric quantity.                                                                | Unsupported quantity input is prevented or rejected.                                 |
+| NT-SC-04    | Attempt to exceed the permitted stock or purchase quantity.                                             | An unsupported quantity is not accepted.                                             |
+| NT-SC-05    | Attempt to enter a fractional quantity, such as `1.5`.                                                  | An unsupported fractional quantity is not accepted.                                  |
+| NT-SC-06    | Consider an add-to-cart operation that fails due to an unavailable configuration or unmet prerequisite. | The operation does not produce misleading success feedback or an invalid cart state. |
+
+**Total negative test scenarios: 16.**
+
+Execution status: Not Executed.
+
+Quantity-related scenarios are applicable only when the user interface provides a relevant input or operation. Disabled controls and prevented actions may themselves satisfy validation requirements. The scenarios do not authorize manipulation of internal APIs, requests or application state.
+
+## **8. Boundary Test Scenarios**
+
+Boundary Value Analysis (BVA) focuses on values at and immediately surrounding permitted input limits.
+
+Because official Daraz input limits have not been established, symbolic boundaries are used instead of invented numerical restrictions.
+
+| Symbol | Meaning                                                  |
+| ------ | -------------------------------------------------------- |
+| Lmin   | Minimum permitted non-empty search length                |
+| Lmax   | Maximum permitted search length                          |
+| Qmin   | Minimum permitted positive cart quantity                 |
+| Qmax   | Maximum permitted cart quantity for the selected product |
+| Pmin   | Selected minimum price boundary                          |
+| Pmax   | Selected maximum price boundary                          |
+| δ      | Smallest applicable price increment                      |
+
+### **8.1 Boundary test coverage**
+
+| Scenario ID | Boundary condition              | Test values                        | Candidate expected result                                     |
+| ----------- | ------------------------------- | ---------------------------------- | ------------------------------------------------------------- |
+| BT-PD-01    | Empty search boundary           | Length 0 and 1                     | Input follows the agreed empty and non-empty search policies. |
+| BT-PD-02    | Minimum search length           | Lmin−1, Lmin, Lmin+1               | Behaviour is consistent around the minimum permitted length.  |
+| BT-PD-03    | Maximum search length           | Lmax−1, Lmax, Lmax+1               | Input beyond the supported limit is handled safely.           |
+| BT-PD-04    | Lower price boundary            | Pmin−δ, Pmin, Pmin+δ               | Results follow the confirmed lower-bound inclusion rule.      |
+| BT-PD-05    | Upper price boundary            | Pmax−δ, Pmax, Pmax+δ               | Results follow the confirmed upper-bound inclusion rule.      |
+| BT-PD-06    | Equal price boundaries          | Pmin = Pmax                        | The range follows the confirmed equal-boundary policy.        |
+| BT-DT-01    | Available stock boundary        | 0 and 1 available units            | Availability and cart eligibility are represented correctly.  |
+| BT-SC-01    | Minimum cart quantity           | Qmin−1, Qmin, Qmin+1               | Quantity behaviour follows the minimum quantity policy.       |
+| BT-SC-02    | Maximum cart quantity           | Qmax−1, Qmax, Qmax+1               | Unsupported quantities beyond the maximum are prevented.      |
+| BT-SC-03    | Empty-cart boundary             | 0 and 1 product lines              | Empty and non-empty cart states remain consistent.            |
+| BT-SC-04    | Subtotal at quantity boundaries | Qmin and Qmax                      | Applicable subtotals are calculated accurately.               |
+| BT-SC-05    | Single-unit removal             | One remaining product line to zero | The cart transitions correctly to an empty state.             |
+
+**Total boundary test scenarios: 12.**
+
+Execution status: Not Executed.
+
+Actual values for Lmin, Lmax, Qmin and Qmax must be established before these scenarios are converted into executable test cases. Product availability and price-boundary scenarios require suitable test data.
+
+### **8.2 Equivalence Partitioning (EP)**
+
+Equivalence Partitioning divides inputs into groups expected to exhibit similar behaviour. Representative values can then be selected from each partition.
+
+| Input           | Valid equivalence partition                              | Invalid or alternative partition                        |
+| --------------- | -------------------------------------------------------- | ------------------------------------------------------- |
+| Search keyword  | Supported non-empty product keywords                     | Empty, whitespace-only or unsupported input             |
+| Search length   | Within confirmed limits                                  | Below or above confirmed limits                         |
+| Search matching | Keyword with matching products                           | Keyword without matching products                       |
+| Brand selection | Supported brand options                                  | Unsupported selection combination                       |
+| Price range     | Minimum less than or equal to maximum, subject to policy | Minimum greater than maximum                            |
+| Product variant | Available and valid configuration                        | Missing mandatory or unavailable configuration          |
+| Cart quantity   | Permitted positive integer                               | Negative, fractional, non-numeric or excessive quantity |
+| Cart contents   | One or more product lines                                | Empty cart as an alternative valid state                |
+
+A keyword returning no results is not necessarily an invalid input. Similarly, an empty cart is a legitimate application state. These partitions are separated to ensure appropriate behavioural coverage.
+
+### **8.3 Boundary Value Analysis illustration**
+
+The following illustration uses a hypothetical permitted quantity range of 1 to 10 solely to demonstrate the BVA technique.
+
+### **Illustrative cart quantity boundaries**
+
+Boundary test values: 0, 1, 2, 9, 10 and 11. The illustrated maximum of 10 is not a confirmed Daraz purchase limit.
+
+### **8.4 Decision Table Testing (DTT)**
+
+Decision Table Testing evaluates combinations of conditions that affect a particular system decision.
+
+**Decision Table A: Add-to-Cart Operation**
+
+| Condition or action                             | R1  | R2 | R3  | R4  | R5  |
+| ----------------------------------------------- | --- | -- | --- | --- | --- |
+| Product available?                              | Yes | No | Yes | Yes | Yes |
+| Mandatory variant satisfied?                    | Yes | –  | No  | Yes | Yes |
+| Requested quantity valid?                       | Yes | –  | –   | No  | Yes |
+| Authentication/session prerequisites satisfied? | Yes | –  | –   | –   | No  |
+| Allow addition                                  | ✓   |    |     |     |     |
+| Prevent unavailable product addition            |     | ✓  |     |     |     |
+| Request required variant                        |     |    | ✓   |     |     |
+| Prevent invalid quantity                        |     |    |     | ✓   |     |
+| Request required authentication/session action  |     |    |     |     | ✓   |
+
+The dash indicates that a condition is irrelevant to the illustrated decision.
+
+This table proposes logical validation outcomes. Authentication requirements, validation precedence and notification wording require verification.
+
+**Decision Table B: Multiple Brand Filtering**
+
+| Condition or action                         | R1 | R2  | R3  | R4  |
+| ------------------------------------------- | -- | --- | --- | --- |
+| First brand selected?                       | No | Yes | Yes | Yes |
+| Second brand requested?                     | No | No  | Yes | Yes |
+| Multiple selection supported?               | –  | –   | Yes | No  |
+| No brand restriction                        | ✓  |     |     |     |
+| Apply one brand                             |    | ✓   |     |     |
+| Apply both brands under confirmed logic     |    |     | ✓   |     |
+| Apply the confirmed single-selection policy |    |     |     | ✓   |
+
+The key acceptance condition is consistency between the supported selection policy, visible filter selections and actual filtering results.
+
+### **8.5 State Transition Testing (STT)**
+
+State Transition Testing evaluates how customer operations cause changes between application states.
+
+**Shopping Cart State Transition Model**
+
+Conceptual black-box behavioural model, not Daraz's internal state architecture.
+
+| Transition ID | Current state  | Customer action                                    | Expected next state                                                         |
+| ------------- | -------------- | -------------------------------------------------- | --------------------------------------------------------------------------- |
+| ST-01         | Empty cart     | Add eligible product successfully                  | Non-empty cart                                                              |
+| ST-02         | Non-empty cart | Add another eligible product                       | Recalculated non-empty cart                                                 |
+| ST-03         | Non-empty cart | Increase quantity within permitted limits          | Recalculated non-empty cart                                                 |
+| ST-04         | Non-empty cart | Decrease quantity within permitted positive limits | Recalculated non-empty cart                                                 |
+| ST-05         | Non-empty cart | Remove a non-final product line                    | Recalculated non-empty cart                                                 |
+| ST-06         | Non-empty cart | Remove the last product line                       | Empty cart                                                                  |
+| ST-07         | Empty cart     | Attempt an invalid product addition                | Empty cart                                                                  |
+| ST-08         | Non-empty cart | Attempt an invalid quantity update                 | Previous valid cart state retained or safely reconciled according to policy |
+
+The model provides coverage for valid transitions, invalid transitions and consistency between cart contents and calculated values.
+
+## **9. Requirement Traceability Matrix (RTM)**
+
+The Requirement Traceability Matrix establishes relationships between user stories, functional requirements, acceptance criteria, business rules and planned test scenarios.
+
+**Technique abbreviations:**
+
+EP = Equivalence Partitioning; BVA = Boundary Value Analysis; DTT = Decision Table Testing; STT = State Transition Testing; FD = Functional Direct Testing.
+
+### **9.1 Product Discovery RTM**
+
+| Requirement | User story | Business rule | Acceptance criteria | Test scenario IDs                         | Technique |
+| ----------- | ---------- | ------------- | ------------------- | ----------------------------------------- | --------- |
+| FR-PD-01    | US-01      | BR-01         | AC-PD-01            | PT-PD-01, PT-PD-02                        | EP        |
+| FR-PD-02    | US-01      | BR-01         | AC-PD-01            | PT-PD-01, PT-PD-02                        | EP        |
+| FR-PD-03    | US-02      | BR-02         | AC-PD-02            | NT-PD-01, NT-PD-02, BT-PD-01              | EP, BVA   |
+| FR-PD-04    | US-02      | BR-01         | AC-PD-03            | NT-PD-03, NT-PD-06                        | EP        |
+| FR-PD-05    | US-03      | BR-03         | AC-PD-04            | PT-PD-03, PT-PD-04, PT-PD-05              | EP        |
+| FR-PD-06    | US-03      | BR-03         | AC-PD-04            | PT-PD-04, PT-PD-05, NT-PD-05, BT-PD-04–06 | BVA, DTT  |
+| FR-PD-07    | US-03      | BR-04         | AC-PD-05            | PT-PD-06                                  | DTT       |
+| FR-PD-08    | US-04      | BR-05         | AC-PD-06            | PT-PD-07, PT-PD-08                        | FD        |
+| FR-PD-09    | US-03      | BR-03         | AC-PD-07            | PT-PD-09                                  | STT       |
+| FR-PD-10    | US-02      | –             | AC-PD-08            | NT-PD-04, NT-PD-07, BT-PD-02, BT-PD-03    | EP, BVA   |
+
+### **9.2 Product Details RTM**
+
+| Requirement | User story   | Business rule | Acceptance criteria | Test scenario IDs            | Technique |
+| ----------- | ------------ | ------------- | ------------------- | ---------------------------- | --------- |
+| FR-DT-01    | US-05        | BR-06         | AC-DT-01            | PT-DT-01                     | FD        |
+| FR-DT-02    | US-05, US-07 | BR-06         | AC-DT-01            | PT-DT-02                     | FD        |
+| FR-DT-03    | US-05        | BR-06         | AC-DT-01            | PT-DT-02                     | FD        |
+| FR-DT-04    | US-06        | BR-07         | AC-DT-02            | PT-DT-03                     | EP        |
+| FR-DT-05    | US-07        | BR-08         | AC-DT-03            | PT-DT-04, BT-DT-01           | EP, BVA   |
+| FR-DT-06    | US-07        | BR-08         | AC-DT-04            | NT-DT-02, NT-DT-03, BT-DT-01 | DTT, BVA  |
+| FR-DT-07    | US-06        | BR-07         | AC-DT-05            | NT-DT-01                     | DTT       |
+
+### **9.3 Shopping Cart RTM**
+
+| Requirement | User story   | Business rule       | Acceptance criteria | Test scenario IDs                      | Technique |
+| ----------- | ------------ | ------------------- | ------------------- | -------------------------------------- | --------- |
+| FR-SC-01    | US-08        | BR-07, BR-08, BR-17 | AC-SC-01            | PT-SC-01, PT-SC-02                     | DTT, STT  |
+| FR-SC-02    | US-08        | BR-06, BR-09        | AC-SC-01            | PT-SC-01, PT-SC-02                     | FD        |
+| FR-SC-03    | US-09        | BR-09, BR-10        | AC-SC-02            | PT-SC-03, PT-SC-04, BT-SC-01, BT-SC-02 | BVA, STT  |
+| FR-SC-04    | US-09        | BR-09, BR-10        | AC-SC-03            | NT-SC-01–05, BT-SC-01, BT-SC-02        | EP, BVA   |
+| FR-SC-05    | US-10        | BR-14               | AC-SC-04            | PT-SC-05, PT-SC-06                     | STT       |
+| FR-SC-06    | US-11        | BR-12               | AC-SC-05            | PT-SC-07, BT-SC-04                     | FD, BVA   |
+| FR-SC-07    | US-11        | BR-13, BR-14        | AC-SC-02, AC-SC-04  | PT-SC-03–05, PT-SC-07                  | STT       |
+| FR-SC-08    | US-10        | BR-14               | AC-SC-06            | PT-SC-06, BT-SC-03, BT-SC-05           | BVA, STT  |
+| FR-SC-09    | US-12        | BR-15, BR-16        | AC-SC-07            | PT-SC-08, NT-SC-06                     | EP        |
+| FR-SC-10    | US-08, US-11 | BR-11, BR-13        | AC-SC-08            | PT-SC-09, NT-SC-06                     | DTT, STT  |
+
+### **9.4 Requirement coverage summary**
+
+User stories
+
+# **12**
+
+Functional requirements
+
+# **27**
+
+Candidate business rules
+
+# **17**
+
+Acceptance criteria
+
+# **21**
+
+Clarification questions
+
+# **25**
+
+Planned test scenarios
+
+# **50**
+
+**Test scenario distribution**
+
+Positive
+
+22 (44%)
+
+Negative
+
+16 (32%)
+
+Boundary
+
+12 (24%)
+
+**Requirement-to-scenario mapping coverage**
+
+# **100%**
+
+27 of 27 requirements mapped
+
+**Test execution progress**
+
+# **0%**
+
+0 of 50 scenarios executed
+
+| Feature           | Requirements | Positive | Negative | Boundary | Total scenarios |
+| ----------------- | ------------ | -------- | -------- | -------- | --------------- |
+| Product Discovery | 10           | 9        | 7        | 6        | 22              |
+| Product Details   | 7            | 4        | 3        | 1        | 8               |
+| Shopping Cart     | 10           | 9        | 6        | 5        | 20              |
+| **Total**         | **27**       | **22**   | **16**   | **12**   | **50**          |
+
+The 100% requirement-to-scenario mapping coverage indicates that every identified candidate functional requirement has at least one associated test scenario. It does not indicate complete behavioural coverage, successful execution, application correctness or defect-free operation.
+
+## **Requirement Analysis Quality Evaluation**
+
+| Quality criterion  | Analysis outcome                                                                                                       |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Correctness        | Customer expectations are distinguished from unverified application-specific rules.                                    |
+| Completeness       | All three requested functional areas and nine requested deliverable categories are addressed.                          |
+| Relevance          | Requirements and scenarios remain within the selected testing scope.                                                   |
+| Consistency        | Unique identifiers establish consistent relationships between requirements and testing artifacts.                      |
+| Testability        | Candidate requirements are supported by observable acceptance criteria and planned scenarios.                          |
+| Security awareness | Safe input handling and cart-state integrity are considered without conducting security scanning or intrusive testing. |
+| Traceability       | All 27 candidate functional requirements are mapped to acceptance criteria and planned test scenarios.                 |
+| Feasibility        | The proposed scenarios are designed primarily for black-box functional testing through supported user interfaces.      |
+| Verifiability      | Application-specific uncertainties are documented as clarification questions rather than confirmed facts.              |
+
+## **AI-Assisted Analysis Limitations**
+
+The generative AI analysis has the following limitations:
+
+- No official Daraz Software Requirements Specification (SRS) was supplied or consulted.
+- No application behaviour has been independently verified during this analysis.
+- Business rules involving search validation, multiple-brand selection, stock limits, authentication, notifications and subtotal adjustments remain subject to verification.
+- Requirement priorities, illustrative test data and conceptual behavioural models were proposed by the AI analyst.
+- The 50 generated scenarios represent planned coverage, not executed test cases or identified defects.
+- Some scenarios are conditional on the availability of relevant user-interface controls, suitable product data and confirmed application policies.
+- Human review is required to validate the generated requirements and establish reliable expected results before test execution.
+
+## **Conclusion**
+
+The AI-assisted requirement analysis establishes a structured foundation for end-to-end functional testing of Daraz Bangladesh. The analysis identifies 12 user stories, 27 candidate functional requirements, 17 candidate business rules, 25 clarification questions, 21 acceptance criteria and 50 planned test scenarios.
+
+Equivalence Partitioning, Boundary Value Analysis, Decision Table Testing and State Transition Testing have been incorporated to improve systematic test coverage. A Requirement Traceability Matrix has also been established to maintain relationships between customer expectations, requirements and planned testing activities.
+
+The next stage should involve human validation of the proposed requirements, resolution of application-specific ambiguities and preparation of detailed executable test cases. No test execution result or confirmed software defect is reported at this stage.

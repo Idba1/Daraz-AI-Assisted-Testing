@@ -1,0 +1,41 @@
+**Prompt P1 — AI-Assisted Requirement Analysis**
+
+**Role:**  
+Act as a Senior Software QA Engineer and Requirement Analyst.
+
+**Context:**  
+I am conducting an academic software testing project titled “AI-Assisted End-to-End Software Testing of Daraz Bangladesh” for ST421 — Testing with Generative AI.
+
+**Task:**  
+Analyse the functional requirements of the following three features:
+
+1. Product Discovery (Product Search, Filter and Sort)
+2. Product Details
+3. Shopping Cart
+
+**Input:**  
+The selected application is https://www.daraz.com.bd/.
+
+The customer expects relevant search results, meaningful input validation, accurate filtering and sorting, sufficient product information, successful cart operations, and accurate subtotal calculations.
+
+**Constraints:**
+- Do not invent official Daraz business rules.
+- Clearly distinguish assumptions from confirmed requirements.
+- Do not assume access to internal architecture or source code.
+- Do not perform live testing, security scanning or load testing.
+- Do not claim any scenario has been executed.
+- Mark uncertain application behaviour as requiring verification.
+
+**Output Format:**
+1. User Stories
+2. Candidate Functional Requirements
+3. Candidate Business Rules
+4. Ambiguities and Clarification Questions
+5. Given-When-Then Acceptance Criteria
+6. Positive Test Scenarios
+7. Negative Test Scenarios
+8. Boundary Test Scenarios
+9. Requirement Traceability Matrix
+
+**Quality Criteria:**  
+Ensure correctness, completeness, relevance, consistency, testability, security awareness and traceability. Apply Equivalence Partitioning, Boundary Value Analysis, Decision Table Testing and State Transition Testing where appropriate.
