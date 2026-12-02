@@ -32,6 +32,8 @@ The headed runner opens the normal Login modal, then waits while the operator si
 
 The [previous automated attempt](../results/DARAZ-ACCOUNT/account.json) remains separately archived. A pending manual session does not change its result.
 
+The operator reported that the Playwright login kept loading while ordinary Chrome worked in both a regular profile and Incognito. The supervised runner now releases its own routing guard during manual sign-in and restores it before automated verification. Chrome uses its default service worker behavior. This addresses a possible difference in browser setup. Successful sign-in still needs to be verified.
+
 | Cases | Live disposition |
 | --- | --- |
 | AUTH-001, AUTH-002 | Passed in a combined guest check. The navigation exposed a masked password input. |

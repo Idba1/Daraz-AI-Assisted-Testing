@@ -40,12 +40,17 @@ def main():
         with sync_playwright() as driver, driver.chromium.launch(
             channel="chrome", headless=False, timeout=10000,
         ) as browser:
-            context = browser.new_context(service_workers="block")
+            context = browser.new_context()
             page = context.new_page()
             page.set_default_timeout(12000)
             account = LiveAccount(context, page)
             account.open()
             account.login_allowed = True
+            account.check_access()
+            # The operator drives the browser during sign-in. Let Daraz load
+            # its normal sign-in frames and redirects during that handoff.
+            context.unroute("**/*", account._guard_navigation)
+            page.remove_listener("response", account._observe_response)
             page.get_by_role("link", name="Login", exact=True).first.click(
                 no_wait_after=True, timeout=12000,
             )
@@ -61,6 +66,8 @@ def main():
                 record["stage"] = "manual-login-not-confirmed"
                 return 1
 
+            context.route("**/*", account._guard_navigation)
+            page.on("response", account._observe_response)
             record["stage"] = "verifying-manual-login"
             outcome = account.observe_sign_in()
             if outcome != "authenticated":
