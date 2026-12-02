@@ -45,3 +45,5 @@ The [headed manual sign-in runner](live_daraz.md#supervised-manual-sign-in) reac
 A later [signed-in Chrome cart check](../results/DARAZ-ACCOUNT/supervised-cart.md) verified a temporary addition, quantity updates, selection and subtotal, deselection, and removal. The original two cart lines remained at their baseline quantities.
 
 The follow-up verified repeat add, the minimum quantity, zero rejection, and success-popup dismissal. The zero test had a transient display inconsistency. Cleanup restored the two baseline lines. Empty-cart and Continue Shopping remain untested.
+
+An offline fixture run on 3 December 2026 passed TC-015 for `00`, TC-019 for the empty state, and TC-020 for Continue Shopping. The full offline suite passed 17 scenarios and 56 steps. Daraz live verification for `00`, Empty Cart, and Continue Shopping remains pending. The signed-in Chrome window was minimized and no live cart changes ran.

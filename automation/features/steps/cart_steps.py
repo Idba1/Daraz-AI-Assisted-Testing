@@ -46,3 +46,13 @@ def check_subtotal(context, quantity):
 @then("removing the test item restores the baseline")
 def restore_baseline(context):
     context.cart.restore(context.cart_baseline)
+
+
+@then('the cart rejects quantity "{value}" and restores the prior quantity')
+def check_invalid_quantity(context, value):
+    context.cart.expect_rejected_quantity(value)
+
+
+@then("Continue Shopping returns me to the fixture offer")
+def continue_shopping(context):
+    context.cart.continue_shopping()

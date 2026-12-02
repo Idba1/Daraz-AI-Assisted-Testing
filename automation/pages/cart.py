@@ -67,6 +67,21 @@ class CartPage:
         if not baseline:
             expect(self.cart.get_by_text("Your cart is empty", exact=True)).to_be_visible()
 
+    def expect_rejected_quantity(self, value):
+        control = self._created_line().get_by_role("spinbutton", name="Quantity")
+        before = control.input_value()
+        control.fill(value)
+        expect(control).to_have_value(value)
+        control.press("Tab")
+        expect(self.cart.get_by_role("alert")).to_have_text("Please enter a valid quantity")
+        expect(control).to_have_value(before)
+
+    def continue_shopping(self):
+        expect(self.cart.get_by_text("Your cart is empty", exact=True)).to_be_visible()
+        self.cart.get_by_role("button", name="Continue Shopping", exact=True).click()
+        expect(self.cart).to_be_hidden()
+        expect(self.offer.get_by_role("button", name="Add to cart", exact=True)).to_be_focused()
+
     def _line(self, item):
         return self.cart.get_by_role("article", name=item, exact=True)
 

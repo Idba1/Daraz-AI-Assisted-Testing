@@ -25,3 +25,5 @@ The run did not proceed to checkout. The observations are from the UI, and no sa
 | Cleanup | Passed | The temporary item was absent. Both original items remained at quantity 1 and unselected. |
 
 Leading-zero inputs were outside this follow-up. Empty-cart and Continue Shopping remain untested because the two baseline items were preserved. No checkout action ran.
+
+The separate offline fixture run `offline-20261202T180846Z-2c007685` passed the `00`, Empty Cart, and Continue Shopping checks. This result covers the local fixture. The live cart was not accessed during that run.
