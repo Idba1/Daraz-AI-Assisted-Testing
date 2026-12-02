@@ -41,3 +41,5 @@ The [Daraz public live summary](../results/DARAZ-PUBLIC/README.md) records 14 ex
 On the subsequent authorized batch, [one account submission](../results/DARAZ-ACCOUNT/README.md) did not verify a signed-in state. The cart was left untouched. The [public filter diagnostic](../results/DARAZ-PUBLIC/filter-diagnostic/run.json) passed TC-005 and reproduced TC-006. A local Juice Shop listener and installed Docker, ZAP, or Locust were still unconfirmed. The [threat model](../security/threat_model.md) links the account evidence and keeps the fixture-only security conclusions bounded.
 
 The [headed manual sign-in runner](live_daraz.md#supervised-manual-sign-in) reached the normal Login modal and paused for operator confirmation. No automated submission ran. Signed-in verification and live cart controls remain pending.
+
+A later [signed-in Chrome cart check](../results/DARAZ-ACCOUNT/supervised-cart.md) verified a temporary addition, quantity updates, selection and subtotal, deselection, and removal. The original two cart lines remained at their baseline quantities.
