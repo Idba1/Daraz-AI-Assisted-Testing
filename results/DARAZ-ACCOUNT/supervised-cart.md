@@ -13,3 +13,15 @@ The user signed in manually in their regular Chrome profile. Computer Use verifi
 | Empty-cart check | Not applicable to this run | Two original lines were present and were preserved. |
 
 The run did not proceed to checkout. The observations are from the UI, and no sanitized screenshot artifact was exported.
+
+## Follow-up in the same signed-in Chrome profile
+
+| Check | Result | Observed evidence |
+| --- | --- | --- |
+| TC-013 | Passed | Adding the same Multicolor configuration twice produced one cart line at quantity 2. |
+| TC-014 | Passed | After reducing the temporary line to 1, another minus click left the quantity and cart count unchanged. |
+| TC-015 | Passed with a display discrepancy | Entering zero displayed “Please enter a valid quantity.” The field temporarily displayed 2 while the cart count remained unchanged. Reloading confirmed the persisted quantity was still 1. |
+| TC-021 | Passed | The success popup closed when its visible X was clicked. |
+| Cleanup | Passed | The temporary item was absent. Both original items remained at quantity 1 and unselected. |
+
+Leading-zero inputs were outside this follow-up. Empty-cart and Continue Shopping remain untested because the two baseline items were preserved. No checkout action ran.

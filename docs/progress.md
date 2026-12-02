@@ -43,3 +43,5 @@ On the subsequent authorized batch, [one account submission](../results/DARAZ-AC
 The [headed manual sign-in runner](live_daraz.md#supervised-manual-sign-in) reached the normal Login modal and paused for operator confirmation. No automated submission ran. Signed-in verification and live cart controls remain pending.
 
 A later [signed-in Chrome cart check](../results/DARAZ-ACCOUNT/supervised-cart.md) verified a temporary addition, quantity updates, selection and subtotal, deselection, and removal. The original two cart lines remained at their baseline quantities.
+
+The follow-up verified repeat add, the minimum quantity, zero rejection, and success-popup dismissal. The zero test had a transient display inconsistency. Cleanup restored the two baseline lines. Empty-cart and Continue Shopping remain untested.

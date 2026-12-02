@@ -9,3 +9,5 @@
 | D-LIVE-05 | AUTH-005, AUTH-007, account record | Normal form submitted once. The runner did not verify a signed-in state or observe a recognized verification challenge. | Blocked. User observation of the normal sign-in result is needed. No cart action ran. |
 
 The initial TC-008 and TC-010 failures passed after test-side synchronization changes. Treat them as initial automation findings. The [live summary](../results/DARAZ-PUBLIC/README.md) links the exact run JSON.
+
+The [supervised cart follow-up](../results/DARAZ-ACCOUNT/supervised-cart.md) recorded a possible quantity display issue. After zero was rejected, the field displayed 2 while the total item count was unchanged. Reloading showed the prior persisted value of 1.
