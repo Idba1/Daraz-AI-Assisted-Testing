@@ -1,0 +1,56 @@
+{
+  "target": "http://127.0.0.1:3107",
+  "zap_version": "2.17.1",
+  "mode": "safe",
+  "requests": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/rest/products/search?q=apple",
+      "status": 200
+    },
+    {
+      "path": "/rest/products/search",
+      "status": 200
+    }
+  ],
+  "alert_instances": 7,
+  "risk_counts_by_instance": {
+    "Medium": 4,
+    "Informational": 1,
+    "Low": 2
+  },
+  "confidence_counts_by_instance": {
+    "Medium": 4,
+    "High": 1,
+    "Low": 2
+  },
+  "distinct_rules": [
+    {
+      "pluginId": "10098",
+      "alert": "Cross-Domain Misconfiguration",
+      "risk": "Medium",
+      "confidence": "Medium"
+    },
+    {
+      "pluginId": "10038",
+      "alert": "Content Security Policy (CSP) Header Not Set",
+      "risk": "Medium",
+      "confidence": "High"
+    },
+    {
+      "pluginId": "10109",
+      "alert": "Modern Web Application",
+      "risk": "Informational",
+      "confidence": "Medium"
+    },
+    {
+      "pluginId": "10096",
+      "alert": "Timestamp Disclosure - Unix",
+      "risk": "Low",
+      "confidence": "Low"
+    }
+  ]
+}

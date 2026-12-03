@@ -1,0 +1,13 @@
+{
+  "verification": "ordinary read-only HTTP responses on the same loopback instance",
+  "10038": {
+    "home_csp_header_present": false
+  },
+  "10098": {
+    "search_access_control_allow_origin": "*"
+  },
+  "10096": {
+    "reported_distinct_values": 2,
+    "values_reobserved_in_public_catalog": 2
+  }
+}

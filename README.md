@@ -25,6 +25,7 @@ Add `--headed` to display Chrome. Generated JSON and Markdown reports go under `
 | Later offline cart regression | [17-scenario run record](results/OFFLINE-CART-REGRESSION/run.json) |
 | Live public results and permissions | [Live summary](results/DARAZ-PUBLIC/README.md) and [execution guide](docs/live_daraz.md) |
 | Supervised live cart | [Signed-in cart checks and cleanup](results/DARAZ-ACCOUNT/supervised-cart.md) |
+| Local Juice Shop evidence | [API-001, passive ZAP, and Locust](results/LOCAL-LAB/README.md) |
 | Review, corrections, and Test-the-Test | [Phase 7 review](reviews/phase7.md) |
 | Report sections and remaining evidence | [Report handoff](report/automation_handoff.md) |
 | Status | [Progress tracker](docs/progress.md) |

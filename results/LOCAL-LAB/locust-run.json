@@ -1,0 +1,49 @@
+{
+  "users": 3,
+  "finished_at": "2026-12-02T19:43:41.6914863+00:00",
+  "scheduled_seconds": 120,
+  "exit_code": 0,
+  "target": "http://127.0.0.1:3107",
+  "spawn_per_second": 1,
+  "started_at": "2026-12-02T19:41:40.5848347+00:00",
+  "locust_version": "2.43.3",
+  "operations": [
+    {
+      "name": "Product search",
+      "requests": 66,
+      "errors": 0,
+      "p50": 9,
+      "p95": 13,
+      "p99": 27,
+      "rps": 0.562
+    },
+    {
+      "name": "Catalog data",
+      "requests": 39,
+      "errors": 0,
+      "p50": 10,
+      "p95": 13,
+      "p99": 14,
+      "rps": 0.332
+    },
+    {
+      "name": "Storefront document",
+      "requests": 15,
+      "errors": 0,
+      "p50": 4,
+      "p95": 6,
+      "p99": 6,
+      "rps": 0.128
+    },
+    {
+      "name": "Aggregated",
+      "requests": 120,
+      "errors": 0,
+      "p50": 9,
+      "p95": 13,
+      "p99": 16,
+      "rps": 1.021
+    }
+  ],
+  "error_rate_percent": 0.0
+}

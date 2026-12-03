@@ -10,7 +10,7 @@
 | 5B Product Details | Complete offline | Passed [TC-010](product_details.md) against the shared catalog fixture. Live Daraz locators remain unverified. |
 | 5C Login | Complete offline | Verified [login controls, credential validation, sign-in state, and challenge handling](login.md). Live authentication requires separate approval. |
 | 5D Shopping Cart | Complete offline | Passed [TC-012, TC-017, and TC-019](cart.md) against the isolated cart fixture. Live cart mutation requires separate approval. |
-| 5E Local API | Blocked | The [API prerequisite record](local_api.md) lists the missing endpoint, response contract, authorization, and course acceptance. |
+| 5E Local API | Executed locally | [API-001 passed](local_api.md) on Juice Shop 20.5.0. Instructor acceptance remains pending. |
 | 6 Baseline run | Complete offline | [RUN-01](../results/RUN-01/README.md) passed 15 scenarios. Daraz execution and the local API remain pending their respective gates. |
 | 7 Review and correction | Complete offline | [Three corrections and Test-the-Test](../reviews/phase7.md) were verified. Student verdicts remain pending. |
 | 8 Final validation | Complete offline | [RUN-02](../results/RUN-02/README.md) matched all 15 RUN-01 outcomes. Published the [run comparison](../results/comparison.md), [run guide](../README.md), and [report inputs](../report/automation_handoff.md). Live results, the local API, and student verification remain open. |
@@ -22,9 +22,9 @@ Tests executed in Phase 2: 0. No execution outcome is claimed. No scenario was i
 | Task or section | Status |
 | --- | --- |
 | Task 5 Threat Modeling | AI draft available. Student-authored list, manual verdicts, and final ratings pending. |
-| Task 6 Security Report Analysis | Worksheet ready. Genuine local security report and three reviewed findings pending. |
-| Task 7 Load Test Profiling | Hypothetical local workload drafted. Scope and workload limits pending. |
-| Task 8 Load Test Script and Results | Evidence worksheet ready. Approved script and actual measurements pending. |
+| Task 6 Security Report Analysis | [Passive report and three corroborated observations](../results/LOCAL-LAB/README.md) available. Student verdicts pending. |
+| Task 7 Load Test Profiling | Three-user, read-only localhost scope documented and exercised. |
+| Task 8 Load Test Script and Results | [Locust run](../results/LOCAL-LAB/locust-run.json) completed with 120 requests and zero errors. |
 | Task 9 Manual Review Report | Worksheet ready. Student decisions, time log, and reflection pending. |
 | Section 11 AI Usage Policy | Five-rule draft ready. |
 
@@ -49,3 +49,5 @@ The follow-up verified repeat add, the minimum quantity, zero rejection, and suc
 An offline fixture run on 3 December 2026 passed TC-015 for `00`, TC-019 for the empty state, and TC-020 for Continue Shopping. The full offline suite passed 17 scenarios and 56 steps. Daraz live verification for `00`, Empty Cart, and Continue Shopping remains pending. The signed-in Chrome window was minimized and no live cart changes ran.
 
 The documentation reconciliation merged the supplied case matrix, report draft, evidence index, and checklist. It preserved the 54 teacher headings in the private report and archived the [genuine extended regression JSON](../results/OFFLINE-CART-REGRESSION/run.json) separately. The 3 December local inventory found zero listeners on ports 3000, 8080, and 8089, no local lab evidence files, and no Docker, Podman, ZAP, or Locust command on PATH. No API request, scan, or load test ran.
+
+The subsequent completion-package batch provisioned the official loopback lab and ran [API-001, ZAP passive observation, and Locust](../results/LOCAL-LAB/README.md). The supplied 40-page academic draft is the basis for the new private Review Draft. Student verification and course API acceptance remain open.

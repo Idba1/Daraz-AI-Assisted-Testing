@@ -1,0 +1,16 @@
+{
+  "target": "http://127.0.0.1:3107",
+  "course_acceptance": "pending instructor confirmation",
+  "checker_output": "API-001 passed: HTTP 200, JSON product list, 3 products.",
+  "http_status": 200,
+  "node": "22.14.0",
+  "application": "OWASP Juice Shop",
+  "result": "PASSED",
+  "path": "/rest/products/search?q=apple",
+  "content_type": "application/json",
+  "product_count": 3,
+  "case_id": "API-001",
+  "version": "20.5.0",
+  "date_dhaka": "2026-12-03",
+  "method": "GET"
+}

@@ -24,7 +24,7 @@ P1 generated 12 user stories, 27 candidate functional requirements, 17 candidate
 
 Behave scenarios call reusable steps and Playwright Page Objects, with shared target restrictions, browser handling and reporting. See the [run guide](../README.md) and [automation handoff](automation_handoff.md). Formal fixture runs covered four discovery cases, one details case, three cart cases, four authentication/foundation-challenge checks in the login group and three foundation checks. Later fixture coverage added leading-zero rejection (TC-015) and Continue Shopping (TC-020), while reusing TC-019 for the empty state. The default offline regression now reports 17 scenarios and 56 steps. The original formal run archives are unchanged.
 
-Public browser automation verified nine functional IDs and two supporting login-form IDs. A subsequent credential-based sign-in submission did not verify authenticated state. The later cart path used manual sign-in followed by supervised browser UI testing, not fully automated credential-based login or a Playwright cart run. API-001 is a loopback-only read-only checker; mock verification is not an actual local API run. See [API prerequisites](../docs/local_api.md).
+Public browser automation verified nine functional IDs and two supporting login-form IDs. A subsequent credential-based sign-in submission did not verify authenticated state. The later cart path used manual sign-in followed by supervised browser UI testing, not fully automated credential-based login or a Playwright cart run. API-001 passed on Juice Shop 20.5.0 at 127.0.0.1:3107 with HTTP 200 and a JSON list of three products. The supplied synthetic checker results are separate. Instructor acceptance remains pending. See [API prerequisites](../docs/local_api.md).
 
 ## 4 Task 3 AI Code Review
 
@@ -73,7 +73,7 @@ The [threat model](../security/threat_model.md) includes a conceptual DFD, six S
 
 ## 7 Task 6 Security Report Analysis
 
-The [security report worksheet](../security/report_analysis.md) defines the information required from an approved local ZAP report. No genuine scan or finding evidence is available at this baseline. Scan type, target, alert counts and verification of three actual findings remain pending. Do not scan Daraz or manufacture findings.
+[ZAP Safe Mode](../results/LOCAL-LAB/README.md#passive-observations) observed three ordinary loopback GETs and reported seven alert instances across four rules. Three signals were corroborated by normal HTTP responses. Student verdicts remain pending.
 
 ## 8 Task 7 Load Test Profiling
 
@@ -81,7 +81,7 @@ The [workload model](../performance/workload_model.md) proposes a local-only cla
 
 ## 9 Task 8 Load Test Script and Results
 
-The Locust script at `performance/locustfile.py` was reported compiled; no genuine local performance run is evidenced. The [performance worksheet](../performance/results_worksheet.md) remains pending actual request counts, p50/p95/p99, throughput, errors, duration and charts. Behave step time is not a substitute for load-testing metrics.
+[Locust 2.43.3](../results/LOCAL-LAB/locust-run.json) completed 120 local requests in a 120-second workload with three users. The recorded rate was 1.021 requests/s, error rate 0%, and aggregate p50/p95/p99 were 9/13/16 ms. The small local sample limits tail and capacity interpretation. See the [raw CSV](../results/LOCAL-LAB/locust_stats.csv) and [chart](../results/LOCAL-LAB/locust-latency.png).
 
 ## 10 Task 9 Manual Review Report
 
@@ -93,7 +93,7 @@ The [five-rule policy](ai_usage_policy.md) addresses prompt traceability, verifi
 
 ## 12 Conclusion
 
-The two formal offline runs and subsequent extended regression demonstrate reproducible fixture behavior. Public Daraz automation verified several customer-facing functions and reproduced one unresolved multiple-brand selection failure. The cart checks after manual sign-in verified key visible quantity, subtotal and cleanup behaviors while preserving existing items. These results do not establish fully automated live authentication, complete live cart coverage, or security and performance results. The local API, security and load evidence and student review remain outstanding. This report remains a Review Draft.
+The two formal offline runs and subsequent extended regression demonstrate reproducible fixture behavior. Public Daraz automation verified several customer-facing functions and reproduced one unresolved multiple-brand selection failure. The cart checks after manual sign-in verified key visible quantity, subtotal and cleanup behaviors while preserving existing items. The local lab provided separate API, passive security, and performance results. Fully automated live authentication and complete live cart coverage remain open. Instructor API acceptance and student review remain outstanding. This report remains a Review Draft.
 
 ## Appendix A Exact Prompts and Responses
 
@@ -101,7 +101,7 @@ Preserve the original P1 prompt and response from the private archive, automatio
 
 ## Appendix B Code and Execution
 
-Use the [run guide](../README.md), [RUN-01](../results/RUN-01/README.md), [RUN-02](../results/RUN-02/README.md), [public archive](../results/DARAZ-PUBLIC/README.md), [supervised cart record](../results/DARAZ-ACCOUNT/supervised-cart.md) and [source revision](https://github.com/Idba1/Daraz-AI-Assisted-Testing/commit/025134b5250876bfd7ca74422aae4f7afd34142a). Local API and lab commands require verified local prerequisites; no live lab results are claimed.
+Use the [run guide](../README.md), [RUN-01](../results/RUN-01/README.md), [RUN-02](../results/RUN-02/README.md), [public archive](../results/DARAZ-PUBLIC/README.md), [supervised cart record](../results/DARAZ-ACCOUNT/supervised-cart.md) and [source revision](https://github.com/Idba1/Daraz-AI-Assisted-Testing/commit/025134b5250876bfd7ca74422aae4f7afd34142a). The [local lab archive](../results/LOCAL-LAB/README.md) records the measured localhost results and their scope.
 
 ## Appendix C Extra Evidence
 

@@ -18,8 +18,8 @@ Baseline: [commit 025134b](https://github.com/Idba1/Daraz-AI-Assisted-Testing/co
 | Test-the-Test | [Mutated](../reviews/test-the-test/mutated.json) and [restored](../reviews/test-the-test/restored.json) | Intentional fixture assertion failure followed by restored pass. |
 | Environment | [Environment verification](../docs/environment.md) | Installed tool versions and offline Chrome capability. |
 | EV-D-001–023, EV-S-001–003 | Master brief captions and representative images | Historical UI/setup context; originals absent at repository audit. No new capture claimed. |
-| API-001 | [Prerequisite record](../docs/local_api.md), [checker](../automation/local_api.py) | Candidate contract and mock verification. Actual local API evidence pending. |
+| API-001 | [Actual run](../results/LOCAL-LAB/api-001.json), [checker](../automation/local_api.py) | Juice Shop 20.5.0 returned HTTP 200 and a valid JSON list of 3 products. Course acceptance pending. |
 | Threat model | [DFD and STRIDE](../security/threat_model.md) | Conceptual hypotheses and provisional ratings; not proof of vulnerabilities. |
-| Security / performance | [Security worksheet](../security/report_analysis.md), [performance worksheet](../performance/results_worksheet.md) | Actual local scan report, verified findings and load run pending. |
+| Security / performance | [Local lab archive](../results/LOCAL-LAB/README.md) | Observed passive ZAP report, three corroborated observations, and the measured Locust run. |
 
 For each included image, verify the original file, capture date, target, scenario, caption, and privacy masking. Public crop references are listed in the repository summary; do not create a screenshot or assert a capture date not present in the source. Historical evidence must not be confused with fresh automation artifacts. Keep private files, cookies, tokens, account identifiers, profile names and raw logs out of public Git. Do not report `00`, empty cart or Continue Shopping as passed live.

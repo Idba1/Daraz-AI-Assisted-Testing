@@ -1,0 +1,38 @@
+{
+  "scope": "synthetic loopback HTTP fixture only; not OWASP Juice Shop",
+  "source": "logic transcribed from automation/local_api.py at 025134b; not an execution on student computer",
+  "timestamp_utc": "2026-12-02T18:34:29.904997+00:00",
+  "python": "3.13.5",
+  "results": [
+    {
+      "case": "valid fixture",
+      "expected": "one product",
+      "observed": "returned product count 1",
+      "status": "PASSED"
+    },
+    {
+      "case": "redirect rejected",
+      "expected": "Expected HTTP 200",
+      "observed": "Expected HTTP 200. Received 302.",
+      "status": "PASSED"
+    },
+    {
+      "case": "empty list rejected",
+      "expected": "Expected a nonempty product list",
+      "observed": "Expected a nonempty product list in data.",
+      "status": "PASSED"
+    },
+    {
+      "case": "wrong content type",
+      "expected": "Expected a JSON response",
+      "observed": "Expected a JSON response.",
+      "status": "PASSED"
+    },
+    {
+      "case": "wrong catalog rejected",
+      "expected": "Expected an apple product",
+      "observed": "Expected an apple product in the seeded catalog.",
+      "status": "PASSED"
+    }
+  ]
+}
