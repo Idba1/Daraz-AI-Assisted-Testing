@@ -51,3 +51,7 @@ An offline fixture run on 3 December 2026 passed TC-015 for `00`, TC-019 for the
 The documentation reconciliation merged the supplied case matrix, report draft, evidence index, and checklist. It preserved the 54 teacher headings in the private report and archived the [genuine extended regression JSON](../results/OFFLINE-CART-REGRESSION/run.json) separately. The 3 December local inventory found zero listeners on ports 3000, 8080, and 8089, no local lab evidence files, and no Docker, Podman, ZAP, or Locust command on PATH. No API request, scan, or load test ran.
 
 The subsequent completion-package batch provisioned the official loopback lab and ran [API-001, ZAP passive observation, and Locust](../results/LOCAL-LAB/README.md). The supplied 40-page academic draft is the basis for the new private Review Draft. Student verification and course API acceptance remain open.
+
+### Evidence handoff update — December 3, 2026
+
+Verified baseline 9071c460313d36aa3cb24fdc0bf152f64c9b81d8. The enhanced private report preserves the source's 54 teacher headings and adds ten archive report views. Local API, passive ZAP and Locust conclusions continue to use the archived measurements. The report remains a Review Draft pending provenance and privacy review, diagram and link verification, and student and instructor confirmations.

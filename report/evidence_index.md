@@ -23,3 +23,17 @@ Baseline: [commit 025134b](https://github.com/Idba1/Daraz-AI-Assisted-Testing/co
 | Security / performance | [Local lab archive](../results/LOCAL-LAB/README.md) | Observed passive ZAP report, three corroborated observations, and the measured Locust run. |
 
 For each included image, verify the original file, capture date, target, scenario, caption, and privacy masking. Public crop references are listed in the repository summary; do not create a screenshot or assert a capture date not present in the source. Historical evidence must not be confused with fresh automation artifacts. Keep private files, cookies, tokens, account identifiers, profile names and raw logs out of public Git. Do not report `00`, empty cart or Continue Shopping as passed live.
+
+## December 3, 2026 evidence handoff
+
+The private enhanced Review Draft supplements the archived evidence with ten browser views captured on December 3, 2026. Each view records its source artifact and checksum in the private report-view manifest. The original run metadata remains in the linked archives. No tests were rerun for these views.
+
+The supplied Word file embeds 25 historical manual and setup figures. The private embedded-image manifest verifies the copies in that file. Standalone originals and the original provenance bundle remain unverified. Historical figures remain private pending full-size privacy review.
+
+- [Local API result](../results/LOCAL-LAB/api-001.json)
+- [ZAP passive report](../results/LOCAL-LAB/zap-passive.html) and [three defensive corroborations](../results/LOCAL-LAB/zap-defensive-verification.json)
+- [Locust HTML](../results/LOCAL-LAB/locust.html), [aggregate and operation CSV](../results/LOCAL-LAB/locust_stats.csv), and [history CSV](../results/LOCAL-LAB/locust_stats_history.csv)
+- [RUN-01](../results/RUN-01/run.json), [RUN-02](../results/RUN-02/run.json), and [extended fixture regression](../results/OFFLINE-CART-REGRESSION/run.json)
+- [Test-the-Test intentional failure](../reviews/test-the-test/mutated.json) and [restored case](../reviews/test-the-test/restored.json)
+
+Download the saved HTML artifacts and open them locally to view the rendered reports.
